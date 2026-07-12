@@ -1,6 +1,6 @@
 # AmbientKit
 
-[![CI](https://github.com/acornus2022/AmbientKit/actions/workflows/ci.yml/badge.svg)](https://github.com/acornus2022/AmbientKit/actions/workflows/ci.yml)
+[![CI](https://github.com/Axdliu/AmbientKit/actions/workflows/ci.yml/badge.svg)](https://github.com/Axdliu/AmbientKit/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![npm version](https://img.shields.io/npm/v/ambient-kit.svg)](https://www.npmjs.com/package/ambient-kit)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue)](https://www.typescriptlang.org/)
@@ -149,7 +149,7 @@ configureAmbientKit({
 Run locally on device or simulator:
 
 ```bash
-git clone https://github.com/acornus2022/AmbientKit.git
+git clone https://github.com/Axdliu/AmbientKit.git
 cd ambient-kit
 pnpm install
 pnpm playground        # Expo dev server (iOS / Android / web)
@@ -202,10 +202,10 @@ We welcome contributions! See:
 
 | Resource         | Link                                                                                                   |
 | ---------------- | ------------------------------------------------------------------------------------------------------ |
-| Bug reports      | [Open an issue](https://github.com/acornus2022/AmbientKit/issues/new?template=bug_report.yml)          |
-| Feature requests | [Request a feature](https://github.com/acornus2022/AmbientKit/issues/new?template=feature_request.yml) |
-| Questions        | [GitHub Discussions](https://github.com/acornus2022/AmbientKit/discussions)                            |
-| Security         | [Private advisory](https://github.com/acornus2022/AmbientKit/security/advisories/new)                  |
+| Bug reports      | [Open an issue](https://github.com/Axdliu/AmbientKit/issues/new?template=bug_report.yml)          |
+| Feature requests | [Request a feature](https://github.com/Axdliu/AmbientKit/issues/new?template=feature_request.yml) |
+| Questions        | [GitHub Discussions](https://github.com/Axdliu/AmbientKit/discussions)                            |
+| Security         | [Private advisory](https://github.com/Axdliu/AmbientKit/security/advisories/new)                  |
 
 ## License
 

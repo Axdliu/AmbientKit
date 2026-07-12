@@ -27,7 +27,7 @@ export function App() {
 
 Full documentation, playground, and contributing guide:
 
-**https://github.com/acornus2022/AmbientKit**
+**https://github.com/Axdliu/AmbientKit**
 
 ## License
 

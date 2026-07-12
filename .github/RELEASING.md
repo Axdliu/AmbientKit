@@ -20,7 +20,7 @@ This guide is for maintainers publishing new versions to npm.
 ### 2. Create a GitHub Release
 
 1. Merge the release PR to `main`
-2. Create a [new GitHub Release](https://github.com/acornus2022/AmbientKit/releases/new)
+2. Create a [new GitHub Release](https://github.com/Axdliu/AmbientKit/releases/new)
 3. Tag format: `v0.1.0` (must match package version with `v` prefix)
 4. Title: `v0.1.0` or a descriptive release name
 5. Paste the changelog section for this version in the release notes

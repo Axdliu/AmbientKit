@@ -34,5 +34,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - First public version of the library
 
-[Unreleased]: https://github.com/acornus2022/AmbientKit/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/acornus2022/AmbientKit/releases/tag/v0.1.0
+[Unreleased]: https://github.com/Axdliu/AmbientKit/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/Axdliu/AmbientKit/releases/tag/v0.1.0

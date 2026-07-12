@@ -15,7 +15,7 @@ Security fixes are provided for the latest minor release of AmbientKit.
 
 If you discover a security issue, report it privately using one of these channels:
 
-1. **GitHub Security Advisories** (preferred): [Report a vulnerability](https://github.com/acornus2022/AmbientKit/security/advisories/new)
+1. **GitHub Security Advisories** (preferred): [Report a vulnerability](https://github.com/Axdliu/AmbientKit/security/advisories/new)
 2. **Email**: axdliu@gmail.com
 
 Include as much detail as possible:

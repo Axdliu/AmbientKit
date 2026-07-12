@@ -11,7 +11,7 @@ This project follows the [Contributor Covenant Code of Conduct](./CODE_OF_CONDUC
 **Requirements:** Node.js 20+ (see [.nvmrc](./.nvmrc)), pnpm 10+
 
 ```bash
-git clone https://github.com/acornus2022/AmbientKit.git
+git clone https://github.com/Axdliu/AmbientKit.git
 cd ambient-kit
 pnpm install
 pnpm playground
@@ -98,10 +98,10 @@ Update README install instructions for Expo SDK 52
 
 ## Reporting issues
 
-- **Bugs**: [Bug report template](https://github.com/acornus2022/AmbientKit/issues/new?template=bug_report.yml)
-- **Features**: [Feature request template](https://github.com/acornus2022/AmbientKit/issues/new?template=feature_request.yml)
+- **Bugs**: [Bug report template](https://github.com/Axdliu/AmbientKit/issues/new?template=bug_report.yml)
+- **Features**: [Feature request template](https://github.com/Axdliu/AmbientKit/issues/new?template=feature_request.yml)
 - **Security**: see [SECURITY.md](./SECURITY.md) — never file public issues for vulnerabilities
-- **Questions**: [GitHub Discussions](https://github.com/acornus2022/AmbientKit/discussions) or [SUPPORT.md](./SUPPORT.md)
+- **Questions**: [GitHub Discussions](https://github.com/Axdliu/AmbientKit/discussions) or [SUPPORT.md](./SUPPORT.md)
 
 ## Maintainer resources
 

@@ -6,12 +6,12 @@
   "packageManager": "pnpm@10.30.3",
   "repository": {
     "type": "git",
-    "url": "https://github.com/acornus2022/AmbientKit.git"
+    "url": "https://github.com/Axdliu/AmbientKit.git"
   },
   "bugs": {
-    "url": "https://github.com/acornus2022/AmbientKit/issues"
+    "url": "https://github.com/Axdliu/AmbientKit/issues"
   },
-  "homepage": "https://github.com/acornus2022/AmbientKit#readme",
+  "homepage": "https://github.com/Axdliu/AmbientKit#readme",
   "scripts": {
     "build": "pnpm --filter ambient-kit build",
     "build:demo": "pnpm --filter playground build:web",

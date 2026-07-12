@@ -11,9 +11,9 @@ Thanks for using AmbientKit! Here's how to get help.
 
 ## Community
 
-- **Bug reports**: [Open an issue](https://github.com/acornus2022/AmbientKit/issues/new?template=bug_report.yml)
-- **Feature requests**: [Open an issue](https://github.com/acornus2022/AmbientKit/issues/new?template=feature_request.yml)
-- **Discussions**: [GitHub Discussions](https://github.com/acornus2022/AmbientKit/discussions) (enable in repo settings)
+- **Bug reports**: [Open an issue](https://github.com/Axdliu/AmbientKit/issues/new?template=bug_report.yml)
+- **Feature requests**: [Open an issue](https://github.com/Axdliu/AmbientKit/issues/new?template=feature_request.yml)
+- **Discussions**: [GitHub Discussions](https://github.com/Axdliu/AmbientKit/discussions) (enable in repo settings)
 - **Security issues**: see [SECURITY.md](./SECURITY.md) — do not file public issues
 
 ## Frequently Asked Questions
@@ -45,4 +45,4 @@ Use the `intensity` prop (0–1) and lower `count` on particle components. Set `
 
 ## Commercial Support
 
-Commercial support and consulting are not offered at this time. For enterprise needs, open a [Discussion](https://github.com/acornus2022/AmbientKit/discussions) to gauge community interest.
+Commercial support and consulting are not offered at this time. For enterprise needs, open a [Discussion](https://github.com/Axdliu/AmbientKit/discussions) to gauge community interest.
