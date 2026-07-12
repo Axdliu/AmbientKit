@@ -15,7 +15,7 @@
   "dependencies": {
     "@babel/runtime": "^8.0.0",
     "@expo/metro-runtime": "~4.0.1",
-    "@shopify/react-native-skia": "^1.12.4",
+    "@shopify/react-native-skia": "^2.6.9",
     "ambient-kit": "workspace:*",
     "expo": "~52.0.0",
     "expo-modules-core": "~2.2.3",
