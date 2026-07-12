@@ -1,0 +1,9 @@
+{
+  "installCommand": "cd ../.. && pnpm install",
+  "buildCommand": "pnpm build:web",
+  "outputDirectory": "dist",
+  "devCommand": "pnpm web",
+  "framework": null,
+  "cleanUrls": true,
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+}

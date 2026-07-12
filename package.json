@@ -1,0 +1,41 @@
+{
+  "name": "ambient-kit-monorepo",
+  "private": true,
+  "version": "0.0.0",
+  "description": "AmbientKit — immersive React Native + Skia experiences",
+  "packageManager": "pnpm@10.30.3",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/acornus2022/AmbientKit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/acornus2022/AmbientKit/issues"
+  },
+  "homepage": "https://github.com/acornus2022/AmbientKit#readme",
+  "scripts": {
+    "build": "pnpm --filter ambient-kit build",
+    "build:demo": "pnpm --filter playground build:web",
+    "typecheck": "pnpm -r typecheck",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md,yml,yaml}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,md,yml,yaml}\"",
+    "playground": "pnpm --filter playground start",
+    "playground:ios": "pnpm --filter playground ios",
+    "playground:android": "pnpm --filter playground android"
+  },
+  "keywords": [
+    "react-native",
+    "skia",
+    "reanimated",
+    "animations",
+    "immersive",
+    "ambient"
+  ],
+  "author": "AmbientKit Contributors <axdliu@gmail.com>",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "prettier": "^3.4.0"
+  }
+}

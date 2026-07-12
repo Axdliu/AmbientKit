@@ -1,0 +1,31 @@
+{
+  "expo": {
+    "name": "AmbientKit Playground",
+    "slug": "ambient-kit-playground",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "backgroundColor": "#0a0a0f"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "name": "AmbientKit Demo",
+      "shortName": "AmbientKit",
+      "description": "Interactive demo of AmbientKit immersive React Native components",
+      "themeColor": "#0a0a0f",
+      "backgroundColor": "#0a0a0f"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.ambientkit.playground"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#0a0a0f"
+      },
+      "package": "com.ambientkit.playground"
+    }
+  }
+}
