@@ -2,13 +2,14 @@
 
 [![CI](https://github.com/Axdliu/AmbientKit/actions/workflows/ci.yml/badge.svg)](https://github.com/Axdliu/AmbientKit/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![npm version](https://img.shields.io/npm/v/ambient-kit.svg)](https://www.npmjs.com/package/ambient-kit)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue)](https://www.typescriptlang.org/)
 [![Live Demo](https://img.shields.io/badge/demo-live-7b2ff7)](https://ambient-kit-demo.vercel.app)
 
 **Immersive React Native experiences — not just widgets.**
 
-> **[Live Demo](https://ambient-kit-demo.vercel.app)** — browse and interact with all 20 components in your browser (React Native Web + Skia).
+[GitHub](https://github.com/Axdliu/AmbientKit) · [Live Demo](https://ambient-kit-demo.vercel.app) · [Contributing](./CONTRIBUTING.md) · [Changelog](./CHANGELOG.md)
+
+> **[Try the live demo](https://ambient-kit-demo.vercel.app)** — browse and interact with all 22 components in your browser (React Native Web + Skia).
 
 AmbientKit is an open-source library built on React Native Skia, Reanimated, and Gesture Handler. It gives developers polished, atmospheric UI for meditation apps, AI companions, games, finance dashboards, weather experiences, astronomy tools, wellness flows, and storytelling — without hand-rolling complex animations.
 
@@ -16,16 +17,32 @@ AmbientKit is an open-source library built on React Native Skia, Reanimated, and
 
 Most UI libraries give you buttons and cards. AmbientKit gives you **moods**:
 
-| Use case            | Components                                       |
-| ------------------- | ------------------------------------------------ |
-| Meditation & sleep  | `AuroraBackground`, `Fireflies`, `WaterRipple`   |
-| AI & storytelling   | `MagicBackground`, `MagicCircle`, `SparkleTrail` |
-| Games & celebration | `Confetti`, `Meteor`, `ParticleField`            |
-| Finance & data      | `GlassCard`, `EnergyProgress`, `AnimatedBorder`  |
-| Weather & nature    | `WeatherTransition`, `LightRay`, `FloatingDust`  |
-| Astronomy           | `ConstellationView`, `Meteor`, `MagicBackground` |
+| Use case            | Components                                                    |
+| ------------------- | ------------------------------------------------------------- |
+| Meditation & sleep  | `AuroraBackground`, `Fireflies`, `BreathingOrb`, `WaterRipple` |
+| AI & storytelling   | `MagicBackground`, `MagicCircle`, `SparkleTrail`              |
+| Games & celebration | `Confetti`, `Meteor`, `ParticleField`                         |
+| Finance & data      | `GlassCard`, `EnergyProgress`, `AnimatedBorder`               |
+| Weather & nature    | `WeatherTransition`, `RainField`, `LightRay`, `FloatingDust`  |
+| Astronomy           | `ConstellationView`, `Meteor`, `MagicBackground`              |
 
 ## Install
+
+> **Note:** `ambient-kit` is not on npm yet. Install from GitHub for now (npm publish is on the [roadmap](#roadmap)).
+
+```bash
+npm install github:Axdliu/AmbientKit#main \
+  @shopify/react-native-skia react-native-reanimated react-native-gesture-handler
+```
+
+Or with pnpm in a monorepo:
+
+```bash
+pnpm add ambient-kit@github:Axdliu/AmbientKit#main \
+  @shopify/react-native-skia react-native-reanimated react-native-gesture-handler
+```
+
+Once published to npm:
 
 ```bash
 npm install ambient-kit @shopify/react-native-skia react-native-reanimated react-native-gesture-handler
@@ -34,7 +51,8 @@ npm install ambient-kit @shopify/react-native-skia react-native-reanimated react
 Expo projects:
 
 ```bash
-npx expo install ambient-kit @shopify/react-native-skia react-native-reanimated react-native-gesture-handler
+npx expo install @shopify/react-native-skia react-native-reanimated react-native-gesture-handler
+# then add ambient-kit from GitHub as above
 ```
 
 Add the Reanimated Babel plugin to `babel.config.js`:
@@ -62,7 +80,7 @@ export function MeditationScreen() {
 }
 ```
 
-## Components
+## Components (22)
 
 ### Backgrounds
 
@@ -75,7 +93,6 @@ export function MeditationScreen() {
 - `ParticleField` — drifting atmospheric particles
 - `Fireflies` — gentle glowing fireflies
 - `FloatingDust` — subtle dust motes in light
-- `RainField` — layered falling rain with configurable wind
 
 ### Effects
 
@@ -93,7 +110,6 @@ export function MeditationScreen() {
 
 - `FloatingOrb` — luminous drifting orb
 - `MagicCircle` — mystical rotating circle
-- `AnimatedBorder` — animated gradient border
 - `BreathingOrb` — pulsing focus cue for breathing flows
 
 ### Data
@@ -105,7 +121,7 @@ export function MeditationScreen() {
 
 - `LightRay` — volumetric god rays
 - `Meteor` — shooting stars
-- `WeatherTransition` — weather mood backgrounds
+- `RainField` — layered falling rain with configurable wind
 
 ### Loaders
 
@@ -149,21 +165,28 @@ configureAmbientKit({
 
 > **Note:** The web demo uses [React Native Skia's web support](https://shopify.github.io/react-native-skia/docs/getting-started/web/) (CanvasKit WASM). Native iOS/Android remains the primary target and offers the best performance.
 
-Run locally on device or simulator:
+### Run locally
+
+**Requirements:** Node.js 20+ · pnpm 10+
 
 ```bash
 git clone https://github.com/Axdliu/AmbientKit.git
-cd ambient-kit
+cd AmbientKit
 pnpm install
 pnpm playground        # Expo dev server (iOS / Android / web)
 pnpm playground:ios    # iOS simulator
+pnpm playground:android
 ```
 
-Build the web demo:
+### Development commands
 
-```bash
-pnpm build:demo
-```
+| Command              | Description                        |
+| -------------------- | ---------------------------------- |
+| `pnpm typecheck`     | TypeScript across all packages     |
+| `pnpm build`         | Build the library                  |
+| `pnpm build:demo`    | Export the web demo to `dist/`     |
+| `pnpm format:check`  | Verify Prettier formatting (CI)    |
+| `pnpm format`        | Auto-format the codebase           |
 
 ## Tech stack
 
@@ -178,22 +201,26 @@ pnpm build:demo
 
 ```
 AmbientKit/
-├── packages/ambient-kit/    # Library source
-├── apps/playground/         # Expo demo app
+├── packages/ambient-kit/    # Library source (published package)
+├── apps/playground/         # Expo gallery + web demo
+├── .github/                 # CI, issue templates, release workflow
 └── README.md
 ```
 
 ## Roadmap
 
+- [x] Open-source release on GitHub
+- [x] Interactive playground + Vercel web demo
+- [x] Branch protection & CI on `main`
+- [ ] npm publish (`ambient-kit@0.1.0`)
 - [ ] Skia shader-based aurora for GPU performance
 - [ ] Documentation site with live previews
 - [ ] Component composition recipes (e.g. "Meditation Screen", "AI Chat")
 - [ ] Accessibility audit & screen reader labels
-- [ ] npm publish
 
 ## Contributing
 
-We welcome contributions! See:
+Contributions are welcome via **pull request** to `main`. The branch is protected — PRs must pass CI (`Typecheck & Build`, `Format Check`) before merging.
 
 - [CONTRIBUTING.md](./CONTRIBUTING.md) — development setup and PR guidelines
 - [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) — community standards
@@ -205,6 +232,7 @@ We welcome contributions! See:
 
 | Resource         | Link                                                                                              |
 | ---------------- | ------------------------------------------------------------------------------------------------- |
+| Repository       | [github.com/Axdliu/AmbientKit](https://github.com/Axdliu/AmbientKit)                            |
 | Bug reports      | [Open an issue](https://github.com/Axdliu/AmbientKit/issues/new?template=bug_report.yml)          |
 | Feature requests | [Request a feature](https://github.com/Axdliu/AmbientKit/issues/new?template=feature_request.yml) |
 | Questions        | [GitHub Discussions](https://github.com/Axdliu/AmbientKit/discussions)                            |
