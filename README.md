@@ -11,9 +11,9 @@
 
 <p align="center">
   <a href="https://ambient-kit-demo.vercel.app">
-    <img src="./docs/assets/demo1.gif" alt="AmbientKit demo — backgrounds and aurora" width="220" />
-    <img src="./docs/assets/demo2.gif" alt="AmbientKit demo — particles and effects" width="220" />
-    <img src="./docs/assets/demo3.gif" alt="AmbientKit demo — UI and loaders" width="220" />
+    <img src="https://raw.githubusercontent.com/Axdliu/AmbientKit/main/docs/assets/demo1.gif" alt="AmbientKit demo — backgrounds and aurora" width="220" />
+    <img src="https://raw.githubusercontent.com/Axdliu/AmbientKit/main/docs/assets/demo2.gif" alt="AmbientKit demo — particles and effects" width="220" />
+    <img src="https://raw.githubusercontent.com/Axdliu/AmbientKit/main/docs/assets/demo3.gif" alt="AmbientKit demo — UI and loaders" width="220" />
   </a>
 </p>
 
@@ -87,28 +87,28 @@ Most UI libraries give you buttons and cards. AmbientKit gives you **moods**:
 
 | Preview | Component | Description |
 | :-----: | --------- | ----------- |
-| <img src="./docs/assets/components/aurora.gif" width="100" alt="" /> | `AuroraBackground` | Flowing aurora borealis gradients |
-| <img src="./docs/assets/components/magic.gif" width="100" alt="" /> | `MagicBackground` | Layered mystical atmosphere with stars |
-| <img src="./docs/assets/components/weather.gif" width="100" alt="" /> | `WeatherTransition` | Smooth weather mood transitions |
-| <img src="./docs/assets/components/particles.gif" width="100" alt="" /> | `ParticleField` | Drifting atmospheric particles |
-| <img src="./docs/assets/components/fireflies.gif" width="100" alt="" /> | `Fireflies` | Gentle glowing fireflies |
-| <img src="./docs/assets/components/floating-dust.gif" width="100" alt="" /> | `FloatingDust` | Subtle dust motes in light |
-| <img src="./docs/assets/components/rain-field.gif" width="100" alt="" /> | `RainField` | Layered falling rain with wind |
-| <img src="./docs/assets/components/ripple.gif" width="100" alt="" /> | `WaterRipple` | Interactive touch ripples |
-| <img src="./docs/assets/components/confetti.gif" width="100" alt="" /> | `Confetti` | Celebratory burst animation |
-| <img src="./docs/assets/components/sparkle-trail.gif" width="100" alt="" /> | `SparkleTrail` | Orbiting sparkle trail |
-| <img src="./docs/assets/components/light-ray.gif" width="100" alt="" /> | `LightRay` | Volumetric god rays |
-| <img src="./docs/assets/components/meteor.gif" width="100" alt="" /> | `Meteor` | Shooting stars |
-| <img src="./docs/assets/components/glow-button.gif" width="100" alt="" /> | `GlowButton` | Pressable with animated glow |
-| <img src="./docs/assets/components/glass-card.gif" width="100" alt="" /> | `GlassCard` | Frosted glass surface |
-| <img src="./docs/assets/components/animated-border.gif" width="100" alt="" /> | `AnimatedBorder` | Gradient border shimmer |
-| <img src="./docs/assets/components/floating-orb.gif" width="100" alt="" /> | `FloatingOrb` | Luminous drifting orb |
-| <img src="./docs/assets/components/magic-circle.gif" width="100" alt="" /> | `MagicCircle` | Mystical rotating circle |
-| <img src="./docs/assets/components/breathing-orb.gif" width="100" alt="" /> | `BreathingOrb` | Pulsing focus cue for breathing |
-| <img src="./docs/assets/components/energy-progress.gif" width="100" alt="" /> | `EnergyProgress` | Glowing progress bar |
-| <img src="./docs/assets/components/constellation.gif" width="100" alt="" /> | `ConstellationView` | Connected star constellation |
-| <img src="./docs/assets/components/loader.gif" width="100" alt="" /> | `PremiumLoader` | Elegant orbiting loader |
-| <img src="./docs/assets/components/orbit-loader.gif" width="100" alt="" /> | `OrbitLoader` | Multi-dot orbital loader |
+| <img src="https://raw.githubusercontent.com/Axdliu/AmbientKit/main/docs/assets/components/aurora.gif" width="100" alt="" /> | `AuroraBackground` | Flowing aurora borealis gradients |
+| <img src="https://raw.githubusercontent.com/Axdliu/AmbientKit/main/docs/assets/components/magic.gif" width="100" alt="" /> | `MagicBackground` | Layered mystical atmosphere with stars |
+| <img src="https://raw.githubusercontent.com/Axdliu/AmbientKit/main/docs/assets/components/weather.gif" width="100" alt="" /> | `WeatherTransition` | Smooth weather mood transitions |
+| <img src="https://raw.githubusercontent.com/Axdliu/AmbientKit/main/docs/assets/components/particles.gif" width="100" alt="" /> | `ParticleField` | Drifting atmospheric particles |
+| <img src="https://raw.githubusercontent.com/Axdliu/AmbientKit/main/docs/assets/components/fireflies.gif" width="100" alt="" /> | `Fireflies` | Gentle glowing fireflies |
+| <img src="https://raw.githubusercontent.com/Axdliu/AmbientKit/main/docs/assets/components/floating-dust.gif" width="100" alt="" /> | `FloatingDust` | Subtle dust motes in light |
+| <img src="https://raw.githubusercontent.com/Axdliu/AmbientKit/main/docs/assets/components/rain-field.gif" width="100" alt="" /> | `RainField` | Layered falling rain with wind |
+| <img src="https://raw.githubusercontent.com/Axdliu/AmbientKit/main/docs/assets/components/ripple.gif" width="100" alt="" /> | `WaterRipple` | Interactive touch ripples |
+| <img src="https://raw.githubusercontent.com/Axdliu/AmbientKit/main/docs/assets/components/confetti.gif" width="100" alt="" /> | `Confetti` | Celebratory burst animation |
+| <img src="https://raw.githubusercontent.com/Axdliu/AmbientKit/main/docs/assets/components/sparkle-trail.gif" width="100" alt="" /> | `SparkleTrail` | Orbiting sparkle trail |
+| <img src="https://raw.githubusercontent.com/Axdliu/AmbientKit/main/docs/assets/components/light-ray.gif" width="100" alt="" /> | `LightRay` | Volumetric god rays |
+| <img src="https://raw.githubusercontent.com/Axdliu/AmbientKit/main/docs/assets/components/meteor.gif" width="100" alt="" /> | `Meteor` | Shooting stars |
+| <img src="https://raw.githubusercontent.com/Axdliu/AmbientKit/main/docs/assets/components/glow-button.gif" width="100" alt="" /> | `GlowButton` | Pressable with animated glow |
+| <img src="https://raw.githubusercontent.com/Axdliu/AmbientKit/main/docs/assets/components/glass-card.gif" width="100" alt="" /> | `GlassCard` | Frosted glass surface |
+| <img src="https://raw.githubusercontent.com/Axdliu/AmbientKit/main/docs/assets/components/animated-border.gif" width="100" alt="" /> | `AnimatedBorder` | Gradient border shimmer |
+| <img src="https://raw.githubusercontent.com/Axdliu/AmbientKit/main/docs/assets/components/floating-orb.gif" width="100" alt="" /> | `FloatingOrb` | Luminous drifting orb |
+| <img src="https://raw.githubusercontent.com/Axdliu/AmbientKit/main/docs/assets/components/magic-circle.gif" width="100" alt="" /> | `MagicCircle` | Mystical rotating circle |
+| <img src="https://raw.githubusercontent.com/Axdliu/AmbientKit/main/docs/assets/components/breathing-orb.gif" width="100" alt="" /> | `BreathingOrb` | Pulsing focus cue for breathing |
+| <img src="https://raw.githubusercontent.com/Axdliu/AmbientKit/main/docs/assets/components/energy-progress.gif" width="100" alt="" /> | `EnergyProgress` | Glowing progress bar |
+| <img src="https://raw.githubusercontent.com/Axdliu/AmbientKit/main/docs/assets/components/constellation.gif" width="100" alt="" /> | `ConstellationView` | Connected star constellation |
+| <img src="https://raw.githubusercontent.com/Axdliu/AmbientKit/main/docs/assets/components/loader.gif" width="100" alt="" /> | `PremiumLoader` | Elegant orbiting loader |
+| <img src="https://raw.githubusercontent.com/Axdliu/AmbientKit/main/docs/assets/components/orbit-loader.gif" width="100" alt="" /> | `OrbitLoader` | Multi-dot orbital loader |
 
 ## Built with
 
