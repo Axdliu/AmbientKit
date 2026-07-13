@@ -8,7 +8,7 @@
 
 **Immersive React Native experiences — not just widgets.**
 
-> **[Live Demo](https://ambient-kit-demo.vercel.app)** — browse and interact with all 17 components in your browser (React Native Web + Skia).
+> **[Live Demo](https://ambient-kit-demo.vercel.app)** — browse and interact with all 20 components in your browser (React Native Web + Skia).
 
 AmbientKit is an open-source library built on React Native Skia, Reanimated, and Gesture Handler. It gives developers polished, atmospheric UI for meditation apps, AI companions, games, finance dashboards, weather experiences, astronomy tools, wellness flows, and storytelling — without hand-rolling complex animations.
 
@@ -75,6 +75,7 @@ export function MeditationScreen() {
 - `ParticleField` — drifting atmospheric particles
 - `Fireflies` — gentle glowing fireflies
 - `FloatingDust` — subtle dust motes in light
+- `RainField` — layered falling rain with configurable wind
 
 ### Effects
 
@@ -93,6 +94,7 @@ export function MeditationScreen() {
 - `FloatingOrb` — luminous drifting orb
 - `MagicCircle` — mystical rotating circle
 - `AnimatedBorder` — animated gradient border
+- `BreathingOrb` — pulsing focus cue for breathing flows
 
 ### Data
 
@@ -108,6 +110,7 @@ export function MeditationScreen() {
 ### Loaders
 
 - `PremiumLoader` — elegant orbiting loader
+- `OrbitLoader` — configurable multi-dot orbital loader
 
 ## Consistent API
 
@@ -200,8 +203,8 @@ We welcome contributions! See:
 
 ## Community
 
-| Resource         | Link                                                                                                   |
-| ---------------- | ------------------------------------------------------------------------------------------------------ |
+| Resource         | Link                                                                                              |
+| ---------------- | ------------------------------------------------------------------------------------------------- |
 | Bug reports      | [Open an issue](https://github.com/Axdliu/AmbientKit/issues/new?template=bug_report.yml)          |
 | Feature requests | [Request a feature](https://github.com/Axdliu/AmbientKit/issues/new?template=feature_request.yml) |
 | Questions        | [GitHub Discussions](https://github.com/Axdliu/AmbientKit/discussions)                            |

@@ -10,7 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Initial open-source release of AmbientKit
-- 17 immersive components: backgrounds, particles, effects, UI, decorative, data, and loaders
+- 20 immersive components: backgrounds, particles, effects, UI, decorative, data, and loaders
 - Shared ambient API (`intensity`, `speed`, `paused`, `reducedMotion`)
 - Global configuration via `configureAmbientKit()`
 - Built-in color palettes (`aurora`, `midnight`, `sunset`, `forest`, `ocean`, `ember`, `cosmic`, `wellness`)
@@ -21,12 +21,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Components
 
 - **Backgrounds**: `AuroraBackground`, `MagicBackground`, `WeatherTransition`
-- **Particles**: `ParticleField`, `Fireflies`, `FloatingDust`
+- **Particles**: `ParticleField`, `Fireflies`, `FloatingDust`, `RainField`
 - **Effects**: `WaterRipple`, `Confetti`, `SparkleTrail`, `LightRay`, `Meteor`
 - **UI**: `GlowButton`, `GlassCard`, `AnimatedBorder`
-- **Decorative**: `FloatingOrb`, `MagicCircle`
+- **Decorative**: `FloatingOrb`, `MagicCircle`, `BreathingOrb`
 - **Data**: `EnergyProgress`, `ConstellationView`
-- **Loaders**: `PremiumLoader`
+- **Loaders**: `PremiumLoader`, `OrbitLoader`
 
 ## [0.1.0] - 2026-07-11
 

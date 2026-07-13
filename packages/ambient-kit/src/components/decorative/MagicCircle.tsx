@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { Canvas, Circle, Path, Skia, Group } from '@shopify/react-native-skia';
 import { useDerivedValue, type SharedValue } from 'react-native-reanimated';
 import type { AmbientBaseProps } from '../../core/types';
@@ -54,7 +54,8 @@ export function MagicCircle({
   paused = false,
   reducedMotion: reducedMotionProp,
 }: MagicCircleProps) {
-  const { width, height } = useWindowDimensions();
+  const [layout, setLayout] = React.useState({ width: 0, height: 0 });
+  const { width, height } = layout;
   const intensity = useIntensity(intensityProp);
   const speed = useSpeed(speedProp);
   const reducedMotion = useReducedMotion(reducedMotionProp);
@@ -80,7 +81,18 @@ export function MagicCircle({
   );
 
   return (
-    <View style={[styles.container, style]} pointerEvents="none">
+    <View
+      style={[styles.container, style]}
+      pointerEvents="none"
+      onLayout={(event) => {
+        const { width: nextWidth, height: nextHeight } = event.nativeEvent.layout;
+        setLayout((current) =>
+          current.width === nextWidth && current.height === nextHeight
+            ? current
+            : { width: nextWidth, height: nextHeight }
+        );
+      }}
+    >
       <Canvas style={StyleSheet.absoluteFill}>
         <Group transform={groupTransform} origin={{ x: cx, y: cy }}>
           <Path

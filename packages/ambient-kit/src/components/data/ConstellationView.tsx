@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { Canvas, Circle, Line, Group } from '@shopify/react-native-skia';
 import { useDerivedValue, type SharedValue } from 'react-native-reanimated';
 import type { AmbientBaseProps } from '../../core/types';
@@ -63,7 +63,8 @@ export function ConstellationView({
   paused = false,
   reducedMotion: reducedMotionProp,
 }: ConstellationViewProps) {
-  const { width, height } = useWindowDimensions();
+  const [layout, setLayout] = React.useState({ width: 0, height: 0 });
+  const { width, height } = layout;
   const intensity = useIntensity(intensityProp);
   const speed = useSpeed(speedProp);
   const reducedMotion = useReducedMotion(reducedMotionProp);
@@ -103,7 +104,18 @@ export function ConstellationView({
   }, [stars]);
 
   return (
-    <View style={[styles.container, style]} pointerEvents="none">
+    <View
+      style={[styles.container, style]}
+      pointerEvents="none"
+      onLayout={(event) => {
+        const { width: nextWidth, height: nextHeight } = event.nativeEvent.layout;
+        setLayout((current) =>
+          current.width === nextWidth && current.height === nextHeight
+            ? current
+            : { width: nextWidth, height: nextHeight }
+        );
+      }}
+    >
       <Canvas style={StyleSheet.absoluteFill}>
         <Group opacity={0.2 * intensity}>
           {connections.map((line, i) => (

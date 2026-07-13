@@ -1,5 +1,15 @@
 import React, { useState } from 'react';
-import { FlatList, Platform, Pressable, SafeAreaView, StyleSheet, Text, View } from 'react-native';
+import {
+  FlatList,
+  Platform,
+  Pressable,
+  SafeAreaView,
+  ScrollView,
+  StyleSheet,
+  Text,
+  useWindowDimensions,
+  View,
+} from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import {
@@ -22,6 +32,9 @@ import {
   LightRay,
   Meteor,
   FloatingDust,
+  RainField,
+  BreathingOrb,
+  OrbitLoader,
   configureAmbientKit,
   palettes,
 } from 'ambient-kit';
@@ -47,7 +60,10 @@ type DemoId =
   | 'sparkle-trail'
   | 'light-ray'
   | 'meteor'
-  | 'floating-dust';
+  | 'floating-dust'
+  | 'rain-field'
+  | 'breathing-orb'
+  | 'orbit-loader';
 
 const DEMOS: { id: DemoId; title: string; category: string }[] = [
   { id: 'aurora', title: 'Aurora Background', category: 'Backgrounds' },
@@ -56,6 +72,7 @@ const DEMOS: { id: DemoId; title: string; category: string }[] = [
   { id: 'particles', title: 'Particle Field', category: 'Particles' },
   { id: 'fireflies', title: 'Fireflies', category: 'Particles' },
   { id: 'floating-dust', title: 'Floating Dust', category: 'Particles' },
+  { id: 'rain-field', title: 'Rain Field', category: 'Particles' },
   { id: 'ripple', title: 'Water Ripple', category: 'Effects' },
   { id: 'confetti', title: 'Confetti', category: 'Effects' },
   { id: 'sparkle-trail', title: 'Sparkle Trail', category: 'Effects' },
@@ -66,16 +83,104 @@ const DEMOS: { id: DemoId; title: string; category: string }[] = [
   { id: 'animated-border', title: 'Animated Border', category: 'UI' },
   { id: 'floating-orb', title: 'Floating Orb', category: 'Decorative' },
   { id: 'magic-circle', title: 'Magic Circle', category: 'Decorative' },
+  { id: 'breathing-orb', title: 'Breathing Orb', category: 'Decorative' },
   { id: 'energy-progress', title: 'Energy Progress', category: 'Data' },
   { id: 'constellation', title: 'Constellation View', category: 'Data' },
   { id: 'loader', title: 'Premium Loader', category: 'Loaders' },
+  { id: 'orbit-loader', title: 'Orbit Loader', category: 'Loaders' },
 ];
 
-function DemoScreen({ id, onBack }: { id: DemoId; onBack: () => void }) {
-  const [confettiTrigger, setConfettiTrigger] = useState(0);
-  const [weather, setWeather] = useState<'sunny' | 'cloudy' | 'rainy' | 'stormy' | 'snowy'>(
-    'sunny'
+type WeatherCondition = 'sunny' | 'cloudy' | 'rainy' | 'stormy' | 'snowy';
+
+function DeviceFrame({
+  kind,
+  width,
+  children,
+}: {
+  kind: 'iPhone' | 'iPad';
+  width: number;
+  children: React.ReactNode;
+}) {
+  const isPhone = kind === 'iPhone';
+  const height = width * (isPhone ? 19.5 / 9 : 4 / 3);
+
+  return (
+    <View style={styles.deviceColumn}>
+      <View
+        style={[
+          styles.deviceFrame,
+          isPhone ? styles.phoneFrame : styles.tabletFrame,
+          { width, height },
+        ]}
+      >
+        <View style={[styles.deviceScreen, isPhone ? styles.phoneScreen : styles.tabletScreen]}>
+          {children}
+          {isPhone ? <View style={styles.dynamicIsland} /> : <View style={styles.tabletCamera} />}
+          {isPhone && <View style={styles.homeIndicator} />}
+        </View>
+      </View>
+      <Text style={styles.deviceLabel}>{kind}</Text>
+      <Text style={styles.deviceDimensions}>{isPhone ? '9 : 19.5' : '3 : 4'}</Text>
+    </View>
   );
+}
+
+function DeviceShowcase({
+  id,
+  weather,
+  setWeather,
+  renderPreview,
+}: {
+  id: DemoId;
+  weather: WeatherCondition;
+  setWeather: React.Dispatch<React.SetStateAction<typeof weather>>;
+  renderPreview: () => React.ReactNode;
+}) {
+  const { width, height } = useWindowDimensions();
+  const availableWidth = Math.max(300, width - 312);
+  const maxPreviewHeight = Math.max(340, height - 230);
+  const phoneWidth = Math.min(260, availableWidth * 0.34, (maxPreviewHeight * 9) / 19.5);
+  const tabletWidth = Math.min(420, availableWidth * 0.58, (maxPreviewHeight * 3) / 4);
+
+  return (
+    <View style={styles.showcase}>
+      <View style={styles.showcaseHeader}>
+        <Text style={styles.showcaseKicker}>Responsive component preview</Text>
+        <Text style={styles.showcaseTitle}>{DEMOS.find((demo) => demo.id === id)?.title}</Text>
+        <Text style={styles.showcaseSubtitle}>Live on phone and tablet aspect ratios</Text>
+      </View>
+      {id === 'weather' && (
+        <View style={styles.previewWeatherControls}>
+          {(['sunny', 'cloudy', 'rainy', 'stormy', 'snowy'] as const).map((condition) => (
+            <Pressable
+              key={condition}
+              style={[styles.weatherPill, weather === condition && styles.weatherPillActive]}
+              onPress={() => setWeather(condition)}
+            >
+              <Text style={styles.weatherPillText}>{condition}</Text>
+            </Pressable>
+          ))}
+        </View>
+      )}
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={styles.deviceRow}
+      >
+        <DeviceFrame kind="iPhone" width={phoneWidth}>
+          {renderPreview()}
+        </DeviceFrame>
+        <DeviceFrame kind="iPad" width={tabletWidth}>
+          {renderPreview()}
+        </DeviceFrame>
+      </ScrollView>
+    </View>
+  );
+}
+
+function DemoScreen({ id }: { id: DemoId }) {
+  const [confettiTrigger, setConfettiTrigger] = useState(0);
+  const [weather, setWeather] = useState<WeatherCondition>('sunny');
   const [progress, setProgress] = useState(0.65);
 
   const renderDemo = () => {
@@ -83,14 +188,20 @@ function DemoScreen({ id, onBack }: { id: DemoId; onBack: () => void }) {
       case 'aurora':
         return (
           <AuroraBackground>
-            <DemoOverlay title="Aurora Background" subtitle="Meditation · Sleep · Cosmic" />
+            <DemoOverlay title="Aurora" subtitle="Meditation · Sleep · Cosmic" />
           </AuroraBackground>
         );
       case 'magic':
         return (
           <MagicBackground>
-            <DemoOverlay title="Magic Background" subtitle="AI · Storytelling · Fantasy" />
+            <DemoOverlay title="Magic" subtitle="AI · Storytelling · Fantasy" />
           </MagicBackground>
+        );
+      case 'weather':
+        return (
+          <WeatherTransition condition={weather}>
+            <DemoOverlay title="Weather" subtitle={weather} />
+          </WeatherTransition>
         );
       case 'particles':
         return (
@@ -125,7 +236,7 @@ function DemoScreen({ id, onBack }: { id: DemoId; onBack: () => void }) {
         return (
           <AuroraBackground>
             <View style={styles.centered}>
-              <GlassCard style={{ width: 280 }}>
+              <GlassCard style={{ width: '82%' }}>
                 <Text style={styles.cardTitle}>Glass Card</Text>
                 <Text style={styles.cardBody}>
                   Frosted surfaces for premium, layered interfaces.
@@ -138,14 +249,13 @@ function DemoScreen({ id, onBack }: { id: DemoId; onBack: () => void }) {
         return (
           <MagicBackground>
             <FloatingOrb />
-            <DemoOverlay title="Floating Orb" subtitle="Gentle luminous drift" />
           </MagicBackground>
         );
       case 'animated-border':
         return (
           <MagicBackground>
             <View style={styles.centered}>
-              <AnimatedBorder style={{ width: 280 }}>
+              <AnimatedBorder style={{ width: '82%' }}>
                 <GlassCard>
                   <Text style={styles.cardTitle}>Animated Border</Text>
                   <Text style={styles.cardBody}>Gradient border shimmer</Text>
@@ -158,19 +268,35 @@ function DemoScreen({ id, onBack }: { id: DemoId; onBack: () => void }) {
         return (
           <MagicBackground>
             <MagicCircle />
-            <DemoOverlay title="Magic Circle" subtitle="Mystical ritual UI" />
           </MagicBackground>
         );
       case 'energy-progress':
         return (
           <MagicBackground>
             <View style={styles.centered}>
-              <GlassCard style={{ width: 300 }}>
-                <Text style={styles.cardTitle}>Energy Progress</Text>
-                <EnergyProgress progress={progress} style={{ marginTop: 16 }} />
-                <View style={styles.row}>
-                  <GlowButton label="−" onPress={() => setProgress((p) => Math.max(0, p - 0.1))} />
-                  <GlowButton label="+" onPress={() => setProgress((p) => Math.min(1, p + 0.1))} />
+              <GlassCard
+                style={styles.progressCard}
+                padding={14}
+                contentStyle={styles.progressCardContent}
+              >
+                <View style={styles.progressHeader}>
+                  <Text style={styles.progressTitle}>Energy</Text>
+                  <Text style={styles.progressValue}>{Math.round(progress * 100)}%</Text>
+                </View>
+                <EnergyProgress progress={progress} height={7} style={styles.progressBar} />
+                <View style={styles.progressControls}>
+                  <GlowButton
+                    label="−"
+                    style={styles.progressButton}
+                    buttonStyle={styles.progressButtonSurface}
+                    onPress={() => setProgress((p) => Math.max(0, p - 0.1))}
+                  />
+                  <GlowButton
+                    label="+"
+                    style={styles.progressButton}
+                    buttonStyle={styles.progressButtonSurface}
+                    onPress={() => setProgress((p) => Math.min(1, p + 0.1))}
+                  />
                 </View>
               </GlassCard>
             </View>
@@ -182,23 +308,6 @@ function DemoScreen({ id, onBack }: { id: DemoId; onBack: () => void }) {
             <ConstellationView starCount={25} />
             <DemoOverlay title="Constellation View" subtitle="Astronomy · Navigation" />
           </MagicBackground>
-        );
-      case 'weather':
-        return (
-          <WeatherTransition condition={weather}>
-            <View style={styles.weatherControls}>
-              {(['sunny', 'cloudy', 'rainy', 'stormy', 'snowy'] as const).map((w) => (
-                <Pressable
-                  key={w}
-                  style={[styles.weatherPill, weather === w && styles.weatherPillActive]}
-                  onPress={() => setWeather(w)}
-                >
-                  <Text style={styles.weatherPillText}>{w}</Text>
-                </Pressable>
-              ))}
-            </View>
-            <DemoOverlay title="Weather Transition" subtitle="Smooth mood transitions" />
-          </WeatherTransition>
         );
       case 'loader':
         return (
@@ -247,6 +356,30 @@ function DemoScreen({ id, onBack }: { id: DemoId; onBack: () => void }) {
             <DemoOverlay title="Floating Dust" subtitle="Subtle atmospheric motes" />
           </AuroraBackground>
         );
+      case 'rain-field':
+        return (
+          <WeatherTransition condition="rainy">
+            <RainField count={90} />
+            <DemoOverlay title="Rain Field" subtitle="Weather · Focus · Atmosphere" />
+          </WeatherTransition>
+        );
+      case 'breathing-orb':
+        return (
+          <MagicBackground colors={palettes.wellness} intensity={0.35}>
+            <View style={styles.centered}>
+              <BreathingOrb size={150} cycleDuration={6} />
+            </View>
+          </MagicBackground>
+        );
+      case 'orbit-loader':
+        return (
+          <MagicBackground>
+            <View style={styles.centered}>
+              <OrbitLoader size={72} count={4} />
+              <Text style={[styles.cardTitle, { marginTop: 20 }]}>Orbit Loader</Text>
+            </View>
+          </MagicBackground>
+        );
       default:
         return null;
     }
@@ -254,10 +387,12 @@ function DemoScreen({ id, onBack }: { id: DemoId; onBack: () => void }) {
 
   return (
     <View style={styles.demoContainer}>
-      {renderDemo()}
-      <Pressable style={styles.backButton} onPress={onBack}>
-        <Text style={styles.backButtonText}>← Gallery</Text>
-      </Pressable>
+      <DeviceShowcase
+        id={id}
+        weather={weather}
+        setWeather={setWeather}
+        renderPreview={renderDemo}
+      />
     </View>
   );
 }
@@ -272,48 +407,57 @@ function DemoOverlay({ title, subtitle }: { title: string; subtitle: string }) {
 }
 
 export default function App() {
-  const [activeDemo, setActiveDemo] = useState<DemoId | null>(null);
-
-  if (activeDemo) {
-    return (
-      <GestureHandlerRootView style={styles.root}>
-        <StatusBar style="light" />
-        <DemoScreen id={activeDemo} onBack={() => setActiveDemo(null)} />
-      </GestureHandlerRootView>
-    );
-  }
+  const [activeDemo, setActiveDemo] = useState<DemoId>('aurora');
 
   const categories = [...new Set(DEMOS.map((d) => d.category))];
 
   return (
     <GestureHandlerRootView style={styles.root}>
       <StatusBar style="light" />
-      <SafeAreaView style={styles.gallery}>
-        <View style={styles.header}>
-          <Text style={styles.logo}>AmbientKit</Text>
-          <Text style={styles.tagline}>Immersive experiences for React Native</Text>
+      <View style={styles.workspace}>
+        <SafeAreaView style={styles.sidebar}>
+          <View style={styles.header}>
+            <Text style={styles.logo}>AmbientKit</Text>
+            <Text style={styles.tagline}>Component playground</Text>
+          </View>
+          <FlatList
+            data={categories}
+            keyExtractor={(item) => item}
+            contentContainerStyle={styles.list}
+            showsVerticalScrollIndicator={false}
+            renderItem={({ item: category }) => (
+              <View style={styles.section}>
+                <Text style={styles.sectionTitle}>{category}</Text>
+                {DEMOS.filter((d) => d.category === category).map((demo) => {
+                  const selected = activeDemo === demo.id;
+                  return (
+                    <Pressable
+                      key={demo.id}
+                      accessibilityRole="button"
+                      accessibilityState={{ selected }}
+                      style={[styles.demoItem, selected && styles.demoItemSelected]}
+                      onPress={() => setActiveDemo(demo.id)}
+                    >
+                      <View
+                        style={[styles.selectionDot, selected && styles.selectionDotSelected]}
+                      />
+                      <Text
+                        numberOfLines={1}
+                        style={[styles.demoItemTitle, selected && styles.demoItemTitleSelected]}
+                      >
+                        {demo.title}
+                      </Text>
+                    </Pressable>
+                  );
+                })}
+              </View>
+            )}
+          />
+        </SafeAreaView>
+        <View style={styles.previewPanel}>
+          <DemoScreen id={activeDemo} />
         </View>
-        <FlatList
-          data={categories}
-          keyExtractor={(item) => item}
-          contentContainerStyle={styles.list}
-          renderItem={({ item: category }) => (
-            <View style={styles.section}>
-              <Text style={styles.sectionTitle}>{category}</Text>
-              {DEMOS.filter((d) => d.category === category).map((demo) => (
-                <Pressable
-                  key={demo.id}
-                  style={styles.demoItem}
-                  onPress={() => setActiveDemo(demo.id)}
-                >
-                  <Text style={styles.demoItemTitle}>{demo.title}</Text>
-                  <Text style={styles.demoItemArrow}>→</Text>
-                </Pressable>
-              ))}
-            </View>
-          )}
-        />
-      </SafeAreaView>
+      </View>
     </GestureHandlerRootView>
   );
 }
@@ -330,30 +474,43 @@ const styles = StyleSheet.create({
       backgroundColor: '#0a0a0f',
     },
   })!,
-  gallery: {
+  workspace: {
     flex: 1,
+    flexDirection: 'row',
+  },
+  sidebar: {
+    width: 264,
+    backgroundColor: '#101016',
+    borderRightWidth: StyleSheet.hairlineWidth,
+    borderRightColor: 'rgba(255,255,255,0.12)',
+  },
+  previewPanel: {
+    flex: 1,
+    minWidth: 0,
+    backgroundColor: '#08080d',
   },
   header: {
-    padding: 24,
-    paddingBottom: 8,
+    paddingHorizontal: 18,
+    paddingTop: 18,
+    paddingBottom: 16,
   },
   logo: {
-    fontSize: 32,
+    fontSize: 25,
     fontWeight: '700',
     color: '#ffffff',
     letterSpacing: -0.5,
   },
   tagline: {
-    fontSize: 15,
+    fontSize: 12,
     color: 'rgba(255,255,255,0.5)',
     marginTop: 4,
   },
   list: {
-    padding: 16,
-    paddingBottom: 40,
+    paddingHorizontal: 12,
+    paddingBottom: 32,
   },
   section: {
-    marginBottom: 24,
+    marginBottom: 18,
   },
   sectionTitle: {
     fontSize: 13,
@@ -361,46 +518,194 @@ const styles = StyleSheet.create({
     color: 'rgba(255,255,255,0.4)',
     textTransform: 'uppercase',
     letterSpacing: 1,
-    marginBottom: 8,
-    marginLeft: 4,
+    marginBottom: 6,
+    marginLeft: 8,
   },
   demoItem: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
-    backgroundColor: 'rgba(255,255,255,0.06)',
-    borderRadius: 12,
-    padding: 16,
-    marginBottom: 8,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: 'rgba(255,255,255,0.1)',
+    backgroundColor: 'transparent',
+    borderRadius: 10,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    marginBottom: 3,
+    borderWidth: 1,
+    borderColor: 'transparent',
+    gap: 10,
+  },
+  demoItemSelected: {
+    backgroundColor: 'rgba(123,47,247,0.18)',
+    borderColor: 'rgba(157,123,255,0.4)',
   },
   demoItemTitle: {
-    fontSize: 16,
+    flex: 1,
+    fontSize: 13,
     fontWeight: '500',
-    color: '#ffffff',
+    color: 'rgba(255,255,255,0.62)',
   },
-  demoItemArrow: {
-    fontSize: 18,
-    color: 'rgba(255,255,255,0.3)',
+  demoItemTitleSelected: {
+    color: '#ffffff',
+    fontWeight: '600',
+  },
+  selectionDot: {
+    width: 6,
+    height: 6,
+    borderRadius: 3,
+    backgroundColor: 'rgba(255,255,255,0.16)',
+  },
+  selectionDotSelected: {
+    backgroundColor: '#a78bfa',
+    shadowColor: '#a78bfa',
+    shadowOpacity: 0.9,
+    shadowRadius: 5,
   },
   demoContainer: {
     flex: 1,
   },
-  backButton: {
-    position: 'absolute',
-    top: 56,
-    left: 16,
-    backgroundColor: 'rgba(0,0,0,0.5)',
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    borderRadius: 20,
-    zIndex: 10,
+  showcase: {
+    flex: 1,
+    backgroundColor: '#08080d',
+    paddingTop: 12,
   },
-  backButtonText: {
+  showcaseHeader: {
+    alignItems: 'center',
+    paddingHorizontal: 24,
+    paddingTop: 20,
+    paddingBottom: 12,
+  },
+  showcaseKicker: {
+    color: '#9d7bff',
+    fontSize: 11,
+    fontWeight: '700',
+    letterSpacing: 1.4,
+    textTransform: 'uppercase',
+  },
+  showcaseTitle: {
     color: '#ffffff',
-    fontSize: 14,
-    fontWeight: '500',
+    fontSize: 28,
+    fontWeight: '700',
+    letterSpacing: -0.5,
+    marginTop: 5,
+    textAlign: 'center',
+  },
+  showcaseSubtitle: {
+    color: 'rgba(255,255,255,0.5)',
+    fontSize: 13,
+    marginTop: 4,
+  },
+  deviceRow: {
+    flexGrow: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 24,
+    paddingHorizontal: 24,
+    paddingTop: 8,
+    paddingBottom: 24,
+  },
+  deviceColumn: {
+    alignItems: 'center',
+  },
+  deviceFrame: {
+    backgroundColor: '#17171c',
+    borderColor: '#35353d',
+    borderWidth: 2,
+    padding: 7,
+    shadowColor: '#000000',
+    shadowOffset: { width: 0, height: 16 },
+    shadowOpacity: 0.55,
+    shadowRadius: 24,
+    elevation: 16,
+  },
+  phoneFrame: {
+    borderRadius: 38,
+  },
+  tabletFrame: {
+    borderRadius: 24,
+  },
+  deviceScreen: {
+    flex: 1,
+    backgroundColor: '#0a0a0f',
+    overflow: 'hidden',
+  },
+  phoneScreen: {
+    borderRadius: 30,
+  },
+  tabletScreen: {
+    borderRadius: 16,
+  },
+  dynamicIsland: {
+    position: 'absolute',
+    top: 8,
+    alignSelf: 'center',
+    width: '30%',
+    height: 14,
+    borderRadius: 10,
+    backgroundColor: '#050507',
+  },
+  tabletCamera: {
+    position: 'absolute',
+    top: 7,
+    alignSelf: 'center',
+    width: 5,
+    height: 5,
+    borderRadius: 3,
+    backgroundColor: '#111118',
+    borderWidth: 1,
+    borderColor: '#30303a',
+  },
+  homeIndicator: {
+    position: 'absolute',
+    bottom: 6,
+    alignSelf: 'center',
+    width: '35%',
+    height: 4,
+    borderRadius: 3,
+    backgroundColor: 'rgba(255,255,255,0.75)',
+  },
+  deviceContent: {
+    flex: 1,
+    justifyContent: 'flex-end',
+    padding: '8%',
+    paddingBottom: '12%',
+  },
+  deviceEyebrow: {
+    color: 'rgba(255,255,255,0.6)',
+    fontSize: 10,
+    fontWeight: '600',
+    letterSpacing: 1,
+    textTransform: 'uppercase',
+  },
+  deviceTitle: {
+    color: '#ffffff',
+    fontSize: 22,
+    fontWeight: '700',
+    marginTop: 3,
+  },
+  deviceCaption: {
+    color: 'rgba(255,255,255,0.55)',
+    fontSize: 11,
+    marginTop: 3,
+    textTransform: 'capitalize',
+  },
+  deviceLabel: {
+    color: 'rgba(255,255,255,0.8)',
+    fontSize: 12,
+    fontWeight: '600',
+    marginTop: 10,
+  },
+  deviceDimensions: {
+    color: 'rgba(255,255,255,0.3)',
+    fontSize: 10,
+    marginTop: 2,
+  },
+  previewWeatherControls: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    gap: 6,
+    paddingHorizontal: 20,
+    paddingBottom: 6,
+    zIndex: 2,
   },
   overlay: {
     position: 'absolute',
@@ -440,6 +745,45 @@ const styles = StyleSheet.create({
     gap: 12,
     marginTop: 16,
     justifyContent: 'center',
+  },
+  progressCard: {
+    width: '84%',
+    maxWidth: 320,
+  },
+  progressCardContent: {
+    width: '100%',
+  },
+  progressHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  progressTitle: {
+    color: '#ffffff',
+    fontSize: 15,
+    fontWeight: '600',
+  },
+  progressValue: {
+    color: '#a78bfa',
+    fontSize: 12,
+    fontWeight: '700',
+  },
+  progressBar: {
+    marginTop: 12,
+  },
+  progressControls: {
+    flexDirection: 'row',
+    gap: 8,
+    marginTop: 12,
+  },
+  progressButton: {
+    flex: 1,
+  },
+  progressButtonSurface: {
+    width: '100%',
+    minWidth: 0,
+    paddingHorizontal: 8,
+    paddingVertical: 7,
   },
   weatherControls: {
     position: 'absolute',

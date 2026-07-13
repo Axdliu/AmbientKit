@@ -6,7 +6,7 @@ import Animated, {
   withSpring,
   withTiming,
 } from 'react-native-reanimated';
-import { Canvas, Circle, BlurMask, Group } from '@shopify/react-native-skia';
+import { BlurMask, Canvas, Group, RoundedRect } from '@shopify/react-native-skia';
 import type { InteractiveProps } from '../../core/types';
 import { useIntensity } from '../../core/hooks';
 
@@ -36,8 +36,13 @@ export function GlowButton({
 }: GlowButtonProps) {
   const intensity = useIntensity(intensityProp);
   const glow = glowColor ?? color;
+  const [layout, setLayout] = React.useState({ width: 150, height: 52 });
   const scale = useSharedValue(1);
-  const glowOpacity = useSharedValue(0.6 * intensity);
+  const glowOpacity = useSharedValue(0.4 * intensity);
+
+  React.useEffect(() => {
+    glowOpacity.value = withTiming(0.4 * intensity, { duration: 200 });
+  }, [glowOpacity, intensity]);
 
   const animatedStyle = useAnimatedStyle(() => ({
     transform: [{ scale: scale.value }],
@@ -49,30 +54,52 @@ export function GlowButton({
 
   const handlePressIn = () => {
     scale.value = withSpring(0.96, { damping: 15 });
-    glowOpacity.value = withTiming(1 * intensity, { duration: 150 });
+    glowOpacity.value = withTiming(0.7 * intensity, { duration: 150 });
   };
 
   const handlePressOut = () => {
     scale.value = withSpring(1, { damping: 12 });
-    glowOpacity.value = withTiming(0.6 * intensity, { duration: 300 });
+    glowOpacity.value = withTiming(0.4 * intensity, { duration: 300 });
   };
 
   return (
     <View style={[styles.wrapper, style]}>
-      <Animated.View style={[styles.glowContainer, glowStyle]} pointerEvents="none">
+      <Animated.View
+        style={[
+          styles.glowContainer,
+          { width: layout.width + 24, height: layout.height + 24 },
+          glowStyle,
+        ]}
+        pointerEvents="none"
+      >
         <Canvas style={styles.glowCanvas}>
           <Group blendMode="screen">
-            <Circle cx={75} cy={28} r={40} color={glow} opacity={0.5}>
-              <BlurMask blur={20} style="normal" />
-            </Circle>
+            <RoundedRect
+              x={12}
+              y={12}
+              width={layout.width}
+              height={layout.height}
+              r={layout.height / 2}
+              color={glow}
+              opacity={0.55}
+            >
+              <BlurMask blur={9} style="normal" />
+            </RoundedRect>
           </Group>
         </Canvas>
       </Animated.View>
       <AnimatedPressable
+        accessibilityRole="button"
         onPress={onPress}
         onPressIn={handlePressIn}
         onPressOut={handlePressOut}
         disabled={disabled}
+        onLayout={(event) => {
+          const { width, height } = event.nativeEvent.layout;
+          setLayout((current) =>
+            current.width === width && current.height === height ? current : { width, height }
+          );
+        }}
         style={[styles.button, { borderColor: color }, animatedStyle, buttonStyle]}
       >
         {children ?? <Text style={[styles.label, { color }]}>{label ?? 'Continue'}</Text>}
@@ -88,8 +115,7 @@ const styles = StyleSheet.create({
   },
   glowContainer: {
     position: 'absolute',
-    width: 150,
-    height: 56,
+    overflow: 'hidden',
   },
   glowCanvas: {
     flex: 1,

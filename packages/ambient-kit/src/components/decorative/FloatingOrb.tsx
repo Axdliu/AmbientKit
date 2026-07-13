@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { Canvas, Circle, BlurMask, Group } from '@shopify/react-native-skia';
 import { useDerivedValue } from 'react-native-reanimated';
 import type { AmbientBaseProps } from '../../core/types';
@@ -24,7 +24,8 @@ export function FloatingOrb({
   paused = false,
   reducedMotion: reducedMotionProp,
 }: FloatingOrbProps) {
-  const { width, height } = useWindowDimensions();
+  const [layout, setLayout] = React.useState({ width: 0, height: 0 });
+  const { width, height } = layout;
   const intensity = useIntensity(intensityProp);
   const speed = useSpeed(speedProp);
   const reducedMotion = useReducedMotion(reducedMotionProp);
@@ -39,11 +40,22 @@ export function FloatingOrb({
 
   const cy = useDerivedValue(() => {
     const t = clock.value * Math.PI * 2;
-    return height * (0.5 + Math.cos(t * 0.25) * 0.15);
+    return height * (0.5 + Math.sin(t * 0.25) * 0.15);
   });
 
   return (
-    <View style={[styles.container, style]} pointerEvents="none">
+    <View
+      style={[styles.container, style]}
+      pointerEvents="none"
+      onLayout={(event) => {
+        const { width: nextWidth, height: nextHeight } = event.nativeEvent.layout;
+        setLayout((current) =>
+          current.width === nextWidth && current.height === nextHeight
+            ? current
+            : { width: nextWidth, height: nextHeight }
+        );
+      }}
+    >
       <Canvas style={StyleSheet.absoluteFill}>
         <Group blendMode="screen">
           <Circle cx={cx} cy={cy} r={orbSize} color={color} opacity={0.15 * intensity}>
