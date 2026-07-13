@@ -12,6 +12,8 @@ Drop preview GIFs here for the root `README.md`. GitHub renders them inline when
 
 Shown side-by-side at the top of the root `README.md` (220px wide each).
 
+Use **absolute** `raw.githubusercontent.com` URLs in HTML `<img>` tags — GitHub does not resolve relative paths in HTML (only in Markdown `![]()` syntax).
+
 ## Component previews
 
 Place one GIF per component in `components/`. Filenames must match the table below (kebab-case).
