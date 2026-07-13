@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import {
   Canvas,
   Rect,
@@ -12,7 +12,13 @@ import {
 import { useDerivedValue, type SharedValue } from 'react-native-reanimated';
 import type { BackgroundProps } from '../../core/types';
 import { palettes } from '../../core/theme';
-import { useAmbientClock, useIntensity, useSpeed, useReducedMotion } from '../../core/hooks';
+import {
+  useAmbientClock,
+  useContainerSize,
+  useIntensity,
+  useSpeed,
+  useReducedMotion,
+} from '../../core/hooks';
 import { normalizePalette } from '../../core/utils';
 import { createRng, randomBetween } from '../../core/utils/math';
 
@@ -83,7 +89,7 @@ export function AuroraBackground({
   bands = 4,
   children,
 }: AuroraBackgroundProps) {
-  const { width, height } = useWindowDimensions();
+  const { width, height, onLayout } = useContainerSize();
   const intensity = useIntensity(intensityProp);
   const speed = useSpeed(speedProp);
   const reducedMotion = useReducedMotion(reducedMotionProp);
@@ -104,7 +110,7 @@ export function AuroraBackground({
   }, [bands, palette]);
 
   return (
-    <View style={[styles.container, style]}>
+    <View style={[styles.container, style]} onLayout={onLayout}>
       <Canvas style={StyleSheet.absoluteFill}>
         <Rect x={0} y={0} width={width} height={height}>
           <LinearGradient

@@ -1,10 +1,16 @@
 import React, { useMemo } from 'react';
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { Canvas, Circle, Group } from '@shopify/react-native-skia';
 import { useDerivedValue, type SharedValue } from 'react-native-reanimated';
 import type { ParticleProps } from '../../core/types';
 import { palettes } from '../../core/theme';
-import { useAmbientClock, useIntensity, useSpeed, useReducedMotion } from '../../core/hooks';
+import {
+  useAmbientClock,
+  useContainerSize,
+  useIntensity,
+  useSpeed,
+  useReducedMotion,
+} from '../../core/hooks';
 import { normalizePalette } from '../../core/utils';
 import { createRng, randomBetween } from '../../core/utils/math';
 
@@ -71,7 +77,7 @@ export function ParticleField({
   paused = false,
   reducedMotion: reducedMotionProp,
 }: ParticleFieldProps) {
-  const { width, height } = useWindowDimensions();
+  const { width, height, onLayout } = useContainerSize();
   const intensity = useIntensity(intensityProp);
   const speed = useSpeed(speedProp);
   const reducedMotion = useReducedMotion(reducedMotionProp);
@@ -94,7 +100,7 @@ export function ParticleField({
   }, [count, palette, sizeRange]);
 
   return (
-    <View style={[styles.container, style]} pointerEvents="none">
+    <View style={[styles.container, style]} pointerEvents="none" onLayout={onLayout}>
       <Canvas style={StyleSheet.absoluteFill}>
         <Group>
           {particles.map((p) => (

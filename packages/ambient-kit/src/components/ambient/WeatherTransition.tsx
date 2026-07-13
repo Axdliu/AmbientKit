@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { Canvas, Rect, LinearGradient, vec } from '@shopify/react-native-skia';
 import {
   cancelAnimation,
@@ -8,7 +8,7 @@ import {
   useSharedValue,
 } from 'react-native-reanimated';
 import type { BackgroundProps } from '../../core/types';
-import { useIntensity, useReducedMotion, useSpeed } from '../../core/hooks';
+import { useContainerSize, useIntensity, useReducedMotion, useSpeed } from '../../core/hooks';
 
 export type WeatherCondition = 'sunny' | 'cloudy' | 'rainy' | 'stormy' | 'snowy';
 
@@ -37,7 +37,7 @@ export function WeatherTransition({
   reducedMotion: reducedMotionProp,
   children,
 }: WeatherTransitionProps) {
-  const { width, height } = useWindowDimensions();
+  const { width, height, onLayout } = useContainerSize();
   const intensity = useIntensity(intensityProp);
   const speed = useSpeed(speedProp);
   const reducedMotion = useReducedMotion(reducedMotionProp);
@@ -67,7 +67,7 @@ export function WeatherTransition({
   const currentOpacity = useDerivedValue(() => blend.value * intensity);
 
   return (
-    <View style={[styles.container, style]}>
+    <View style={[styles.container, style]} onLayout={onLayout}>
       <Canvas style={StyleSheet.absoluteFill}>
         <Rect x={0} y={0} width={width} height={height} opacity={previousOpacity}>
           <LinearGradient

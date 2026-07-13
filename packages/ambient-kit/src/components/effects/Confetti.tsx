@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo } from 'react';
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { Canvas, Rect, Group } from '@shopify/react-native-skia';
 import {
   cancelAnimation,
@@ -10,7 +10,7 @@ import {
   type SharedValue,
 } from 'react-native-reanimated';
 import type { AmbientBaseProps } from '../../core/types';
-import { useIntensity, useReducedMotion, useSpeed } from '../../core/hooks';
+import { useContainerSize, useIntensity, useReducedMotion, useSpeed } from '../../core/hooks';
 import { createRng, randomBetween } from '../../core/utils/math';
 
 export interface ConfettiProps extends AmbientBaseProps {
@@ -46,7 +46,7 @@ export function Confetti({
   paused = false,
   reducedMotion: reducedMotionProp,
 }: ConfettiProps) {
-  const { width } = useWindowDimensions();
+  const { width, onLayout } = useContainerSize();
   const intensity = useIntensity(intensityProp);
   const speed = useSpeed(speedProp);
   const reducedMotion = useReducedMotion(reducedMotionProp);
@@ -90,7 +90,7 @@ export function Confetti({
   if (!active) return null;
 
   return (
-    <View style={[styles.container, style]} pointerEvents="none">
+    <View style={[styles.container, style]} pointerEvents="none" onLayout={onLayout}>
       <Canvas style={StyleSheet.absoluteFill}>
         <Group>
           {pieces.map((piece, i) => (

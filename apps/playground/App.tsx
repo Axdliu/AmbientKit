@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import {
   FlatList,
+  PanResponder,
   Platform,
   Pressable,
   SafeAreaView,
@@ -92,6 +93,88 @@ const DEMOS: { id: DemoId; title: string; category: string }[] = [
 
 type WeatherCondition = 'sunny' | 'cloudy' | 'rainy' | 'stormy' | 'snowy';
 
+interface ParameterSpec {
+  label: string;
+  min: number;
+  max: number;
+  step: number;
+  initial: number;
+}
+
+const COMPONENT_PARAMETERS: Partial<Record<DemoId, ParameterSpec>> = {
+  aurora: { label: 'Bands', min: 1, max: 8, step: 1, initial: 4 },
+  magic: { label: 'Vignette', min: 0, max: 1, step: 0.05, initial: 0.5 },
+  particles: { label: 'Particles', min: 10, max: 140, step: 5, initial: 60 },
+  fireflies: { label: 'Fireflies', min: 4, max: 60, step: 2, initial: 20 },
+  'floating-dust': { label: 'Dust motes', min: 10, max: 100, step: 5, initial: 40 },
+  'rain-field': { label: 'Rain drops', min: 15, max: 140, step: 5, initial: 70 },
+  ripple: { label: 'Ripple radius', min: 40, max: 200, step: 10, initial: 120 },
+  confetti: { label: 'Confetti pieces', min: 10, max: 120, step: 5, initial: 50 },
+  'sparkle-trail': { label: 'Horizontal origin', min: 0.15, max: 0.85, step: 0.05, initial: 0.5 },
+  'light-ray': { label: 'Ray angle', min: -70, max: 20, step: 5, initial: -30 },
+  meteor: { label: 'Meteors', min: 1, max: 10, step: 1, initial: 3 },
+  'glass-card': { label: 'Corner radius', min: 4, max: 36, step: 2, initial: 20 },
+  'animated-border': { label: 'Border width', min: 1, max: 8, step: 1, initial: 2 },
+  'floating-orb': { label: 'Orb scale', min: 0.06, max: 0.28, step: 0.01, initial: 0.15 },
+  'magic-circle': { label: 'Rune count', min: 4, max: 24, step: 1, initial: 12 },
+  'breathing-orb': { label: 'Orb size', min: 80, max: 190, step: 5, initial: 150 },
+  'energy-progress': { label: 'Progress', min: 0, max: 1, step: 0.05, initial: 0.65 },
+  constellation: { label: 'Stars', min: 6, max: 50, step: 2, initial: 20 },
+  loader: { label: 'Loader size', min: 28, max: 90, step: 2, initial: 64 },
+  'orbit-loader': { label: 'Orbiting dots', min: 2, max: 10, step: 1, initial: 4 },
+};
+
+function AdjustableBar({
+  label,
+  value,
+  min,
+  max,
+  step,
+  onChange,
+}: ParameterSpec & { value: number; onChange: (value: number) => void }) {
+  const width = React.useRef(1);
+  const update = React.useCallback(
+    (x: number) => {
+      const ratio = Math.max(0, Math.min(1, x / width.current));
+      const stepped = Math.round((min + ratio * (max - min)) / step) * step;
+      onChange(Number(Math.max(min, Math.min(max, stepped)).toFixed(3)));
+    },
+    [max, min, onChange, step]
+  );
+  const responder = React.useMemo(
+    () =>
+      PanResponder.create({
+        onStartShouldSetPanResponder: () => true,
+        onMoveShouldSetPanResponder: () => true,
+        onPanResponderGrant: (event) => update(event.nativeEvent.locationX),
+        onPanResponderMove: (event) => update(event.nativeEvent.locationX),
+      }),
+    [update]
+  );
+  const percentage = ((value - min) / (max - min)) * 100;
+
+  return (
+    <View style={styles.parameterControl}>
+      <View style={styles.parameterHeader}>
+        <Text style={styles.parameterLabel}>{label}</Text>
+        <Text style={styles.parameterValue}>
+          {Number.isInteger(step) ? value : value.toFixed(2)}
+        </Text>
+      </View>
+      <View
+        style={styles.parameterTrack}
+        onLayout={(event) => {
+          width.current = event.nativeEvent.layout.width;
+        }}
+        {...responder.panHandlers}
+      >
+        <View style={[styles.parameterFill, { width: `${percentage}%` }]} />
+        <View style={[styles.parameterThumb, { left: `${percentage}%` }]} />
+      </View>
+    </View>
+  );
+}
+
 function DeviceFrame({
   kind,
   width,
@@ -130,15 +213,17 @@ function DeviceShowcase({
   weather,
   setWeather,
   renderPreview,
+  controls,
 }: {
   id: DemoId;
   weather: WeatherCondition;
   setWeather: React.Dispatch<React.SetStateAction<typeof weather>>;
   renderPreview: () => React.ReactNode;
+  controls: React.ReactNode;
 }) {
   const { width, height } = useWindowDimensions();
   const availableWidth = Math.max(300, width - 312);
-  const maxPreviewHeight = Math.max(340, height - 230);
+  const maxPreviewHeight = Math.max(300, height - 330);
   const phoneWidth = Math.min(260, availableWidth * 0.34, (maxPreviewHeight * 9) / 19.5);
   const tabletWidth = Math.min(420, availableWidth * 0.58, (maxPreviewHeight * 3) / 4);
 
@@ -149,6 +234,7 @@ function DeviceShowcase({
         <Text style={styles.showcaseTitle}>{DEMOS.find((demo) => demo.id === id)?.title}</Text>
         <Text style={styles.showcaseSubtitle}>Live on phone and tablet aspect ratios</Text>
       </View>
+      <View style={styles.parameterPanel}>{controls}</View>
       {id === 'weather' && (
         <View style={styles.previewWeatherControls}>
           {(['sunny', 'cloudy', 'rainy', 'stormy', 'snowy'] as const).map((condition) => (
@@ -182,61 +268,79 @@ function DemoScreen({ id }: { id: DemoId }) {
   const [confettiTrigger, setConfettiTrigger] = useState(0);
   const [weather, setWeather] = useState<WeatherCondition>('sunny');
   const [progress, setProgress] = useState(0.65);
+  const [intensity, setIntensity] = useState(0.8);
+  const [speed, setSpeed] = useState(1);
+  const [paused, setPaused] = useState(false);
+  const parameter = COMPONENT_PARAMETERS[id];
+  const [parameterValue, setParameterValue] = useState(parameter?.initial ?? 0);
+
+  React.useEffect(() => {
+    const next = COMPONENT_PARAMETERS[id];
+    setParameterValue(next?.initial ?? 0);
+    setProgress(id === 'energy-progress' ? (next?.initial ?? 0.65) : 0.65);
+    setPaused(false);
+  }, [id]);
+
+  const ambientProps = { intensity, speed, paused };
 
   const renderDemo = () => {
     switch (id) {
       case 'aurora':
         return (
-          <AuroraBackground>
+          <AuroraBackground {...ambientProps} bands={parameterValue}>
             <DemoOverlay title="Aurora" subtitle="Meditation · Sleep · Cosmic" />
           </AuroraBackground>
         );
       case 'magic':
         return (
-          <MagicBackground>
+          <MagicBackground {...ambientProps} vignette={parameterValue}>
             <DemoOverlay title="Magic" subtitle="AI · Storytelling · Fantasy" />
           </MagicBackground>
         );
       case 'weather':
         return (
-          <WeatherTransition condition={weather}>
+          <WeatherTransition {...ambientProps} condition={weather}>
             <DemoOverlay title="Weather" subtitle={weather} />
           </WeatherTransition>
         );
       case 'particles':
         return (
-          <MagicBackground intensity={0.5}>
-            <ParticleField count={80} />
+          <MagicBackground intensity={0.5} speed={speed} paused={paused}>
+            <ParticleField {...ambientProps} count={parameterValue} />
             <DemoOverlay title="Particle Field" subtitle="Atmospheric depth overlay" />
           </MagicBackground>
         );
       case 'fireflies':
         return (
-          <AuroraBackground colors={palettes.forest} intensity={0.6}>
-            <Fireflies count={25} />
+          <AuroraBackground colors={palettes.forest} intensity={0.6} speed={speed} paused={paused}>
+            <Fireflies {...ambientProps} count={parameterValue} />
             <DemoOverlay title="Fireflies" subtitle="Evening · Nature · Wellness" />
           </AuroraBackground>
         );
       case 'ripple':
         return (
-          <AuroraBackground colors={palettes.ocean}>
-            <WaterRipple />
+          <AuroraBackground colors={palettes.ocean} {...ambientProps}>
+            <WaterRipple {...ambientProps} maxRadius={parameterValue} />
             <DemoOverlay title="Water Ripple" subtitle="Tap anywhere to ripple" />
           </AuroraBackground>
         );
       case 'glow-button':
         return (
-          <MagicBackground>
+          <MagicBackground {...ambientProps}>
             <View style={styles.centered}>
-              <GlowButton label="Begin Session" onPress={() => {}} />
+              <GlowButton intensity={intensity} label="Begin Session" onPress={() => {}} />
             </View>
           </MagicBackground>
         );
       case 'glass-card':
         return (
-          <AuroraBackground>
+          <AuroraBackground {...ambientProps}>
             <View style={styles.centered}>
-              <GlassCard style={{ width: '82%' }}>
+              <GlassCard
+                intensity={intensity}
+                borderRadius={parameterValue}
+                style={{ width: '82%' }}
+              >
                 <Text style={styles.cardTitle}>Glass Card</Text>
                 <Text style={styles.cardBody}>
                   Frosted surfaces for premium, layered interfaces.
@@ -247,15 +351,19 @@ function DemoScreen({ id }: { id: DemoId }) {
         );
       case 'floating-orb':
         return (
-          <MagicBackground>
-            <FloatingOrb />
+          <MagicBackground {...ambientProps}>
+            <FloatingOrb {...ambientProps} size={parameterValue} />
           </MagicBackground>
         );
       case 'animated-border':
         return (
-          <MagicBackground>
+          <MagicBackground {...ambientProps}>
             <View style={styles.centered}>
-              <AnimatedBorder style={{ width: '82%' }}>
+              <AnimatedBorder
+                {...ambientProps}
+                borderWidth={parameterValue}
+                style={{ width: '82%' }}
+              >
                 <GlassCard>
                   <Text style={styles.cardTitle}>Animated Border</Text>
                   <Text style={styles.cardBody}>Gradient border shimmer</Text>
@@ -266,13 +374,13 @@ function DemoScreen({ id }: { id: DemoId }) {
         );
       case 'magic-circle':
         return (
-          <MagicBackground>
-            <MagicCircle />
+          <MagicBackground {...ambientProps}>
+            <MagicCircle {...ambientProps} runes={parameterValue} />
           </MagicBackground>
         );
       case 'energy-progress':
         return (
-          <MagicBackground>
+          <MagicBackground {...ambientProps}>
             <View style={styles.centered}>
               <GlassCard
                 style={styles.progressCard}
@@ -283,7 +391,12 @@ function DemoScreen({ id }: { id: DemoId }) {
                   <Text style={styles.progressTitle}>Energy</Text>
                   <Text style={styles.progressValue}>{Math.round(progress * 100)}%</Text>
                 </View>
-                <EnergyProgress progress={progress} height={7} style={styles.progressBar} />
+                <EnergyProgress
+                  {...ambientProps}
+                  progress={progress}
+                  height={7}
+                  style={styles.progressBar}
+                />
                 <View style={styles.progressControls}>
                   <GlowButton
                     label="−"
@@ -304,24 +417,24 @@ function DemoScreen({ id }: { id: DemoId }) {
         );
       case 'constellation':
         return (
-          <MagicBackground colors={palettes.midnight}>
-            <ConstellationView starCount={25} />
+          <MagicBackground colors={palettes.midnight} {...ambientProps}>
+            <ConstellationView {...ambientProps} starCount={parameterValue} />
             <DemoOverlay title="Constellation View" subtitle="Astronomy · Navigation" />
           </MagicBackground>
         );
       case 'loader':
         return (
-          <MagicBackground>
+          <MagicBackground {...ambientProps}>
             <View style={styles.centered}>
-              <PremiumLoader size={64} />
+              <PremiumLoader {...ambientProps} size={parameterValue} />
               <Text style={[styles.cardTitle, { marginTop: 24 }]}>Premium Loader</Text>
             </View>
           </MagicBackground>
         );
       case 'confetti':
         return (
-          <MagicBackground>
-            <Confetti trigger={confettiTrigger} />
+          <MagicBackground {...ambientProps}>
+            <Confetti {...ambientProps} trigger={confettiTrigger} count={parameterValue} />
             <View style={styles.centered}>
               <GlowButton label="Celebrate!" onPress={() => setConfettiTrigger((t) => t + 1)} />
             </View>
@@ -329,53 +442,58 @@ function DemoScreen({ id }: { id: DemoId }) {
         );
       case 'sparkle-trail':
         return (
-          <MagicBackground>
-            <SparkleTrail />
+          <MagicBackground {...ambientProps}>
+            <SparkleTrail {...ambientProps} originX={parameterValue} />
             <DemoOverlay title="Sparkle Trail" subtitle="Orbiting sparkles" />
           </MagicBackground>
         );
       case 'light-ray':
         return (
-          <AuroraBackground colors={palettes.forest} intensity={0.5}>
-            <LightRay />
+          <AuroraBackground colors={palettes.forest} intensity={0.5} speed={speed} paused={paused}>
+            <LightRay {...ambientProps} angle={parameterValue} />
             <DemoOverlay title="Light Ray" subtitle="Volumetric god rays" />
           </AuroraBackground>
         );
       case 'meteor':
         return (
-          <MagicBackground colors={palettes.midnight}>
-            <Meteor count={4} />
+          <MagicBackground colors={palettes.midnight} {...ambientProps}>
+            <Meteor {...ambientProps} count={parameterValue} />
             <DemoOverlay title="Meteor" subtitle="Shooting stars" />
           </MagicBackground>
         );
       case 'floating-dust':
         return (
-          <AuroraBackground colors={palettes.sunset} intensity={0.4}>
+          <AuroraBackground colors={palettes.sunset} intensity={0.4} speed={speed} paused={paused}>
             <LightRay color="rgba(255,200,100,0.1)" angle={-45} />
-            <FloatingDust count={50} />
+            <FloatingDust {...ambientProps} count={parameterValue} />
             <DemoOverlay title="Floating Dust" subtitle="Subtle atmospheric motes" />
           </AuroraBackground>
         );
       case 'rain-field':
         return (
-          <WeatherTransition condition="rainy">
-            <RainField count={90} />
+          <WeatherTransition {...ambientProps} condition="rainy">
+            <RainField {...ambientProps} count={parameterValue} />
             <DemoOverlay title="Rain Field" subtitle="Weather · Focus · Atmosphere" />
           </WeatherTransition>
         );
       case 'breathing-orb':
         return (
-          <MagicBackground colors={palettes.wellness} intensity={0.35}>
+          <MagicBackground
+            colors={palettes.wellness}
+            intensity={0.35}
+            speed={speed}
+            paused={paused}
+          >
             <View style={styles.centered}>
-              <BreathingOrb size={150} cycleDuration={6} />
+              <BreathingOrb {...ambientProps} size={parameterValue} cycleDuration={6} />
             </View>
           </MagicBackground>
         );
       case 'orbit-loader':
         return (
-          <MagicBackground>
+          <MagicBackground {...ambientProps}>
             <View style={styles.centered}>
-              <OrbitLoader size={72} count={4} />
+              <OrbitLoader {...ambientProps} size={72} count={parameterValue} />
               <Text style={[styles.cardTitle, { marginTop: 20 }]}>Orbit Loader</Text>
             </View>
           </MagicBackground>
@@ -392,6 +510,47 @@ function DemoScreen({ id }: { id: DemoId }) {
         weather={weather}
         setWeather={setWeather}
         renderPreview={renderDemo}
+        controls={
+          <>
+            <AdjustableBar
+              label="Intensity"
+              min={0}
+              max={1}
+              step={0.05}
+              initial={0.8}
+              value={intensity}
+              onChange={setIntensity}
+            />
+            <AdjustableBar
+              label="Speed"
+              min={0.25}
+              max={2}
+              step={0.05}
+              initial={1}
+              value={speed}
+              onChange={setSpeed}
+            />
+            {parameter && (
+              <AdjustableBar
+                {...parameter}
+                value={id === 'energy-progress' ? progress : parameterValue}
+                onChange={(value) => {
+                  setParameterValue(value);
+                  if (id === 'energy-progress') setProgress(value);
+                }}
+              />
+            )}
+            <Pressable
+              accessibilityRole="button"
+              style={[styles.pauseButton, paused && styles.pauseButtonActive]}
+              onPress={() => setPaused((value) => !value)}
+            >
+              <Text style={[styles.pauseButtonText, paused && styles.pauseButtonTextActive]}>
+                {paused ? 'Resume' : 'Pause'}
+              </Text>
+            </Pressable>
+          </>
+        }
       />
     </View>
   );
@@ -592,6 +751,81 @@ const styles = StyleSheet.create({
     color: 'rgba(255,255,255,0.5)',
     fontSize: 13,
     marginTop: 4,
+  },
+  parameterPanel: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'flex-end',
+    justifyContent: 'center',
+    gap: 14,
+    paddingHorizontal: 24,
+    paddingBottom: 10,
+  },
+  parameterControl: {
+    width: 150,
+  },
+  parameterHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 7,
+  },
+  parameterLabel: {
+    color: 'rgba(255,255,255,0.62)',
+    fontSize: 11,
+    fontWeight: '600',
+  },
+  parameterValue: {
+    color: '#a78bfa',
+    fontSize: 11,
+    fontWeight: '700',
+    fontVariant: ['tabular-nums'],
+  },
+  parameterTrack: {
+    height: 18,
+    borderRadius: 9,
+    backgroundColor: 'rgba(255,255,255,0.1)',
+    justifyContent: 'center',
+  },
+  parameterFill: {
+    position: 'absolute',
+    left: 0,
+    height: 4,
+    borderRadius: 2,
+    backgroundColor: '#8b5cf6',
+  },
+  parameterThumb: {
+    position: 'absolute',
+    width: 14,
+    height: 14,
+    marginLeft: -7,
+    borderRadius: 7,
+    backgroundColor: '#ffffff',
+    borderWidth: 3,
+    borderColor: '#8b5cf6',
+  },
+  pauseButton: {
+    height: 32,
+    minWidth: 76,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 14,
+    borderRadius: 16,
+    backgroundColor: 'rgba(255,255,255,0.08)',
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.14)',
+  },
+  pauseButtonActive: {
+    backgroundColor: 'rgba(139,92,246,0.25)',
+    borderColor: 'rgba(167,139,250,0.65)',
+  },
+  pauseButtonText: {
+    color: 'rgba(255,255,255,0.7)',
+    fontSize: 11,
+    fontWeight: '700',
+  },
+  pauseButtonTextActive: {
+    color: '#ffffff',
   },
   deviceRow: {
     flexGrow: 1,

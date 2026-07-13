@@ -1,9 +1,15 @@
 import React, { useMemo } from 'react';
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { Canvas, Group, Line } from '@shopify/react-native-skia';
 import { useDerivedValue, type SharedValue } from 'react-native-reanimated';
 import type { AmbientBaseProps } from '../../core/types';
-import { useAmbientClock, useIntensity, useReducedMotion, useSpeed } from '../../core/hooks';
+import {
+  useAmbientClock,
+  useContainerSize,
+  useIntensity,
+  useReducedMotion,
+  useSpeed,
+} from '../../core/hooks';
 import { createRng, randomBetween } from '../../core/utils';
 
 export interface RainFieldProps extends AmbientBaseProps {
@@ -72,7 +78,7 @@ export function RainField({
   paused = false,
   reducedMotion: reducedMotionProp,
 }: RainFieldProps) {
-  const { width, height } = useWindowDimensions();
+  const { width, height, onLayout } = useContainerSize();
   const intensity = useIntensity(intensityProp);
   const speed = useSpeed(speedProp);
   const reducedMotion = useReducedMotion(reducedMotionProp);
@@ -90,7 +96,7 @@ export function RainField({
   }, [count]);
 
   return (
-    <View style={[styles.fill, style]} pointerEvents="none">
+    <View style={[styles.fill, style]} pointerEvents="none" onLayout={onLayout}>
       <Canvas style={StyleSheet.absoluteFill}>
         <Group>
           {drops.map((drop, index) => (

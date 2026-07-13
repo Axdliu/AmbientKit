@@ -1,9 +1,15 @@
 import React from 'react';
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { Canvas, Rect, LinearGradient, vec, BlurMask, Group } from '@shopify/react-native-skia';
 import { useDerivedValue } from 'react-native-reanimated';
 import type { AmbientBaseProps } from '../../core/types';
-import { useAmbientClock, useIntensity, useSpeed, useReducedMotion } from '../../core/hooks';
+import {
+  useAmbientClock,
+  useContainerSize,
+  useIntensity,
+  useSpeed,
+  useReducedMotion,
+} from '../../core/hooks';
 
 export interface LightRayProps extends AmbientBaseProps {
   color?: string;
@@ -23,7 +29,7 @@ export function LightRay({
   paused = false,
   reducedMotion: reducedMotionProp,
 }: LightRayProps) {
-  const { width, height } = useWindowDimensions();
+  const { width, height, onLayout } = useContainerSize();
   const intensity = useIntensity(intensityProp);
   const speed = useSpeed(speedProp);
   const reducedMotion = useReducedMotion(reducedMotionProp);
@@ -35,7 +41,7 @@ export function LightRay({
   );
 
   return (
-    <View style={[styles.container, style]} pointerEvents="none">
+    <View style={[styles.container, style]} pointerEvents="none" onLayout={onLayout}>
       <Canvas style={StyleSheet.absoluteFill}>
         <Group
           transform={[{ rotate: (angle * Math.PI) / 180 }]}

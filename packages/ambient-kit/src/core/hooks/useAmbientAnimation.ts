@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { AccessibilityInfo, Platform } from 'react-native';
+import { useCallback, useEffect, useState } from 'react';
+import { AccessibilityInfo, Platform, type LayoutChangeEvent } from 'react-native';
 import {
   useSharedValue,
   withRepeat,
@@ -12,6 +12,23 @@ import type { Normalized } from '../types';
 import { clamp } from '../utils/math';
 
 const MIN_ANIMATION_SPEED = 0.01;
+
+/** Measure the component's own container instead of the full device window. */
+export function useContainerSize(): {
+  width: number;
+  height: number;
+  onLayout: (event: LayoutChangeEvent) => void;
+} {
+  const [size, setSize] = useState({ width: 0, height: 0 });
+  const onLayout = useCallback((event: LayoutChangeEvent) => {
+    const { width, height } = event.nativeEvent.layout;
+    setSize((current) =>
+      current.width === width && current.height === height ? current : { width, height }
+    );
+  }, []);
+
+  return { ...size, onLayout };
+}
 
 /** Detect system reduced-motion preference. */
 export function useReducedMotion(override?: boolean): boolean {
