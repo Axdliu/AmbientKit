@@ -1,0 +1,23 @@
+---
+description: Git commit author for AmbientKit
+alwaysApply: true
+---
+
+# Git commit author
+
+When creating git commits in this repository, use:
+
+- **Name:** `Axdliu`
+- **Email:** `axdliu@gmail.com`
+
+Use per-commit flags (do not change global git config):
+
+```bash
+git -c user.name="Axdliu" -c user.email="axdliu@gmail.com" commit -m "..."
+```
+
+Or:
+
+```bash
+git commit --author="Axdliu <axdliu@gmail.com>" -m "..."
+```

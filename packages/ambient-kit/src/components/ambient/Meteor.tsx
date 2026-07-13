@@ -25,6 +25,9 @@ export interface MeteorProps extends AmbientBaseProps {
   count?: number;
 }
 
+const TAIL_LENGTH = 40;
+const TAIL_THICKNESS = 2;
+
 function MeteorStreak({
   config,
   clock,
@@ -50,17 +53,29 @@ function MeteorStreak({
     return t > 0 && t < 0.8 ? (1 - t) * intensity : 0;
   });
 
-  const tailX = useDerivedValue(() => cx.value - 40);
-  const tailY = useDerivedValue(() => cy.value - 2);
   const tailOpacity = useDerivedValue(() => opacity.value * 0.5);
+  const origin = useDerivedValue(() => ({ x: cx.value, y: cy.value }));
+  const moveAngle = Math.atan2(height * 1.2, width * 0.8);
 
   return (
     <Group>
       <Circle cx={cx} cy={cy} r={2} color="#ffffff" opacity={opacity} />
-      <Rect x={tailX} y={tailY} width={40} height={2} opacity={tailOpacity}>
-        <LinearGradient start={vec(0, 0)} end={vec(40, 0)} colors={['transparent', '#ffffff']} />
-        <BlurMask blur={2} style="normal" />
-      </Rect>
+      <Group transform={[{ rotate: moveAngle }]} origin={origin}>
+        <Rect
+          x={-TAIL_LENGTH}
+          y={-TAIL_THICKNESS / 2}
+          width={TAIL_LENGTH}
+          height={TAIL_THICKNESS}
+          opacity={tailOpacity}
+        >
+          <LinearGradient
+            start={vec(0, 0)}
+            end={vec(TAIL_LENGTH, 0)}
+            colors={['transparent', '#ffffff']}
+          />
+          <BlurMask blur={2} style="normal" />
+        </Rect>
+      </Group>
     </Group>
   );
 }
