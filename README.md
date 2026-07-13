@@ -9,9 +9,64 @@
 
 [GitHub](https://github.com/Axdliu/AmbientKit) · [Live Demo](https://ambient-kit-demo.vercel.app) · [Contributing](./CONTRIBUTING.md) · [Changelog](./CHANGELOG.md)
 
-> **[Try the live demo](https://ambient-kit-demo.vercel.app)** — browse and interact with all 22 components in your browser (React Native Web + Skia).
+<p align="center">
+  <a href="https://ambient-kit-demo.vercel.app">
+    <img src="./docs/assets/demo1.gif" alt="AmbientKit demo — backgrounds and aurora" width="220" />
+    <img src="./docs/assets/demo2.gif" alt="AmbientKit demo — particles and effects" width="220" />
+    <img src="./docs/assets/demo3.gif" alt="AmbientKit demo — UI and loaders" width="220" />
+  </a>
+</p>
 
-AmbientKit is an open-source library built on React Native Skia, Reanimated, and Gesture Handler. It gives developers polished, atmospheric UI for meditation apps, AI companions, games, finance dashboards, weather experiences, astronomy tools, wellness flows, and storytelling — without hand-rolling complex animations.
+<p align="center"><sub><a href="https://ambient-kit-demo.vercel.app"><b>Try the live demo</b></a> — browse all 22 components in your browser</sub></p>
+
+AmbientKit is an open-source library built on React Native Skia, Reanimated, and Gesture Handler — polished, atmospheric UI for meditation apps, AI companions, games, finance dashboards, weather, astronomy, wellness, and storytelling.
+
+## Copy-paste in 30 seconds
+
+**1. Install** (from GitHub until npm publish):
+
+```bash
+npm install github:Axdliu/AmbientKit#main \
+  @shopify/react-native-skia react-native-reanimated react-native-gesture-handler
+npx expo install @shopify/react-native-skia react-native-reanimated react-native-gesture-handler
+```
+
+Add Reanimated to `babel.config.js`: `plugins: ['react-native-reanimated/plugin']`
+
+**2. Paste into `App.tsx`:**
+
+```tsx
+import { View, StyleSheet } from 'react-native';
+import {
+  AuroraBackground,
+  Fireflies,
+  GlowButton,
+  configureAmbientKit,
+  palettes,
+} from 'ambient-kit';
+
+configureAmbientKit({ defaultIntensity: 0.8 });
+
+export default function App() {
+  return (
+    <View style={styles.root}>
+      <AuroraBackground colors={palettes.wellness} style={StyleSheet.absoluteFill}>
+        <Fireflies count={24} intensity={0.9} />
+        <View style={styles.center}>
+          <GlowButton label="Begin session" onPress={() => {}} />
+        </View>
+      </AuroraBackground>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  root: { flex: 1 },
+  center: { flex: 1, justifyContent: 'center', alignItems: 'center' },
+});
+```
+
+Run `npx expo start` — you should see aurora, fireflies, and a glowing button.
 
 ## Why AmbientKit?
 
@@ -25,6 +80,57 @@ Most UI libraries give you buttons and cards. AmbientKit gives you **moods**:
 | Finance & data      | `GlassCard`, `EnergyProgress`, `AnimatedBorder`               |
 | Weather & nature    | `WeatherTransition`, `RainField`, `LightRay`, `FloatingDust`  |
 | Astronomy           | `ConstellationView`, `Meteor`, `MagicBackground`              |
+
+## Component gallery
+
+22 Skia-powered components. **[Browse them live](https://ambient-kit-demo.vercel.app)** or add preview GIFs to [`docs/assets/components/`](./docs/assets/components/) ([guide](./docs/assets/README.md)).
+
+| Preview | Component | Description |
+| :-----: | --------- | ----------- |
+| <img src="./docs/assets/components/aurora.gif" width="100" alt="" /> | `AuroraBackground` | Flowing aurora borealis gradients |
+| <img src="./docs/assets/components/magic.gif" width="100" alt="" /> | `MagicBackground` | Layered mystical atmosphere with stars |
+| <img src="./docs/assets/components/weather.gif" width="100" alt="" /> | `WeatherTransition` | Smooth weather mood transitions |
+| <img src="./docs/assets/components/particles.gif" width="100" alt="" /> | `ParticleField` | Drifting atmospheric particles |
+| <img src="./docs/assets/components/fireflies.gif" width="100" alt="" /> | `Fireflies` | Gentle glowing fireflies |
+| <img src="./docs/assets/components/floating-dust.gif" width="100" alt="" /> | `FloatingDust` | Subtle dust motes in light |
+| <img src="./docs/assets/components/rain-field.gif" width="100" alt="" /> | `RainField` | Layered falling rain with wind |
+| <img src="./docs/assets/components/ripple.gif" width="100" alt="" /> | `WaterRipple` | Interactive touch ripples |
+| <img src="./docs/assets/components/confetti.gif" width="100" alt="" /> | `Confetti` | Celebratory burst animation |
+| <img src="./docs/assets/components/sparkle-trail.gif" width="100" alt="" /> | `SparkleTrail` | Orbiting sparkle trail |
+| <img src="./docs/assets/components/light-ray.gif" width="100" alt="" /> | `LightRay` | Volumetric god rays |
+| <img src="./docs/assets/components/meteor.gif" width="100" alt="" /> | `Meteor` | Shooting stars |
+| <img src="./docs/assets/components/glow-button.gif" width="100" alt="" /> | `GlowButton` | Pressable with animated glow |
+| <img src="./docs/assets/components/glass-card.gif" width="100" alt="" /> | `GlassCard` | Frosted glass surface |
+| <img src="./docs/assets/components/animated-border.gif" width="100" alt="" /> | `AnimatedBorder` | Gradient border shimmer |
+| <img src="./docs/assets/components/floating-orb.gif" width="100" alt="" /> | `FloatingOrb` | Luminous drifting orb |
+| <img src="./docs/assets/components/magic-circle.gif" width="100" alt="" /> | `MagicCircle` | Mystical rotating circle |
+| <img src="./docs/assets/components/breathing-orb.gif" width="100" alt="" /> | `BreathingOrb` | Pulsing focus cue for breathing |
+| <img src="./docs/assets/components/energy-progress.gif" width="100" alt="" /> | `EnergyProgress` | Glowing progress bar |
+| <img src="./docs/assets/components/constellation.gif" width="100" alt="" /> | `ConstellationView` | Connected star constellation |
+| <img src="./docs/assets/components/loader.gif" width="100" alt="" /> | `PremiumLoader` | Elegant orbiting loader |
+| <img src="./docs/assets/components/orbit-loader.gif" width="100" alt="" /> | `OrbitLoader` | Multi-dot orbital loader |
+
+## Built with
+
+AmbientKit is built on the same stack most high-end RN animation work uses:
+
+| | |
+| - | - |
+| Rendering | [@shopify/react-native-skia](https://shopify.github.io/react-native-skia/) |
+| Motion | [react-native-reanimated](https://docs.swmansion.com/react-native-reanimated/) |
+| Gestures | [react-native-gesture-handler](https://docs.swmansion.com/react-native-gesture-handler/) |
+| Tooling | TypeScript · Expo compatible · pnpm monorepo |
+
+## Used in
+
+Projects and demos using AmbientKit:
+
+| Project | Description |
+| ------- | ----------- |
+| **[Live web demo](https://ambient-kit-demo.vercel.app)** | Interactive gallery of all 22 components (RN Web + Skia) |
+| **[Expo playground](./apps/playground/)** | Native + web dev gallery in this repo |
+
+*Built something with AmbientKit? [Open a PR](https://github.com/Axdliu/AmbientKit/pulls) to add your app or site here.*
 
 ## Install
 
@@ -62,71 +168,6 @@ module.exports = {
   plugins: ['react-native-reanimated/plugin'],
 };
 ```
-
-## Quick start
-
-```tsx
-import { AuroraBackground, Fireflies, GlowButton, configureAmbientKit } from 'ambient-kit';
-
-configureAmbientKit({ defaultIntensity: 0.8 });
-
-export function MeditationScreen() {
-  return (
-    <AuroraBackground>
-      <Fireflies count={20} />
-      <GlowButton label="Begin" onPress={() => {}} />
-    </AuroraBackground>
-  );
-}
-```
-
-## Components (22)
-
-### Backgrounds
-
-- `AuroraBackground` — flowing aurora borealis gradients
-- `MagicBackground` — layered mystical atmosphere with stars
-- `WeatherTransition` — smooth weather mood transitions
-
-### Particles
-
-- `ParticleField` — drifting atmospheric particles
-- `Fireflies` — gentle glowing fireflies
-- `FloatingDust` — subtle dust motes in light
-
-### Effects
-
-- `WaterRipple` — interactive touch ripples
-- `Confetti` — celebratory burst animation
-- `SparkleTrail` — orbiting sparkle trail
-
-### UI
-
-- `GlowButton` — pressable with animated glow
-- `GlassCard` — frosted glass surface
-- `AnimatedBorder` — gradient border shimmer
-
-### Decorative
-
-- `FloatingOrb` — luminous drifting orb
-- `MagicCircle` — mystical rotating circle
-- `BreathingOrb` — pulsing focus cue for breathing flows
-
-### Data
-
-- `EnergyProgress` — glowing progress bar
-- `ConstellationView` — connected star constellation
-
-### Ambient
-
-- `LightRay` — volumetric god rays
-- `Meteor` — shooting stars
-- `RainField` — layered falling rain with configurable wind
-
-### Loaders
-
-- `PremiumLoader` — elegant orbiting loader
-- `OrbitLoader` — configurable multi-dot orbital loader
 
 ## Consistent API
 
@@ -188,21 +229,13 @@ pnpm playground:android
 | `pnpm format:check`  | Verify Prettier formatting (CI)    |
 | `pnpm format`        | Auto-format the codebase           |
 
-## Tech stack
-
-- React Native
-- [@shopify/react-native-skia](https://shopify.github.io/react-native-skia/)
-- [react-native-reanimated](https://docs.swmansion.com/react-native-reanimated/)
-- [react-native-gesture-handler](https://docs.swmansion.com/react-native-gesture-handler/)
-- Expo compatible
-- TypeScript first
-
 ## Project structure
 
 ```
 AmbientKit/
 ├── packages/ambient-kit/    # Library source (published package)
 ├── apps/playground/         # Expo gallery + web demo
+├── docs/assets/             # README preview GIFs
 ├── .github/                 # CI, issue templates, release workflow
 └── README.md
 ```
