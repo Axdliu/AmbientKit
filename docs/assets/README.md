@@ -4,44 +4,44 @@ Drop preview GIFs here for the root `README.md`. GitHub renders them inline when
 
 ## Hero previews
 
-| File | Size tip | Content |
-| ---- | -------- | ------- |
+| File        | Size tip                  | Content                       |
+| ----------- | ------------------------- | ----------------------------- |
 | `demo1.gif` | 220×504 (iPhone vertical) | Backgrounds / aurora showcase |
-| `demo2.gif` | 220×504 (iPhone vertical) | Particles / effects showcase |
-| `demo3.gif` | 220×504 (iPhone vertical) | UI / loaders showcase |
+| `demo2.gif` | 220×504 (iPhone vertical) | Particles / effects showcase  |
+| `demo3.gif` | 220×504 (iPhone vertical) | UI / loaders showcase         |
 
-Shown side-by-side at the top of the root `README.md` (220px wide each).
+Shown side-by-side at the top of the root `README.md`.
 
-Use **absolute** `raw.githubusercontent.com` URLs in HTML `<img>` tags — GitHub does not resolve relative paths in HTML (only in Markdown `![]()` syntax).
+Use **Markdown** image syntax with repo-relative paths (e.g. `![](docs/assets/demo1.gif)`). GitHub renders these reliably; HTML `<img>` tags often do not show repo images in READMEs.
 
 ## Component previews
 
 Place one GIF per component in `components/`. Filenames must match the table below (kebab-case).
 
-| Filename | Component | Demo screen |
-| -------- | --------- | ----------- |
-| `aurora.gif` | `AuroraBackground` | Aurora Background |
-| `magic.gif` | `MagicBackground` | Magic Background |
-| `weather.gif` | `WeatherTransition` | Weather Transition |
-| `particles.gif` | `ParticleField` | Particle Field |
-| `fireflies.gif` | `Fireflies` | Fireflies |
-| `floating-dust.gif` | `FloatingDust` | Floating Dust |
-| `rain-field.gif` | `RainField` | Rain Field |
-| `ripple.gif` | `WaterRipple` | Water Ripple |
-| `confetti.gif` | `Confetti` | Confetti |
-| `sparkle-trail.gif` | `SparkleTrail` | Sparkle Trail |
-| `light-ray.gif` | `LightRay` | Light Ray |
-| `meteor.gif` | `Meteor` | Meteor |
-| `glow-button.gif` | `GlowButton` | Glow Button |
-| `glass-card.gif` | `GlassCard` | Glass Card |
-| `animated-border.gif` | `AnimatedBorder` | Animated Border |
-| `floating-orb.gif` | `FloatingOrb` | Floating Orb |
-| `magic-circle.gif` | `MagicCircle` | Magic Circle |
-| `breathing-orb.gif` | `BreathingOrb` | Breathing Orb |
-| `energy-progress.gif` | `EnergyProgress` | Energy Progress |
-| `constellation.gif` | `ConstellationView` | Constellation View |
-| `loader.gif` | `PremiumLoader` | Premium Loader |
-| `orbit-loader.gif` | `OrbitLoader` | Orbit Loader |
+| Filename              | Component           | Demo screen        |
+| --------------------- | ------------------- | ------------------ |
+| `aurora.gif`          | `AuroraBackground`  | Aurora Background  |
+| `magic.gif`           | `MagicBackground`   | Magic Background   |
+| `weather.gif`         | `WeatherTransition` | Weather Transition |
+| `particles.gif`       | `ParticleField`     | Particle Field     |
+| `fireflies.gif`       | `Fireflies`         | Fireflies          |
+| `floating-dust.gif`   | `FloatingDust`      | Floating Dust      |
+| `rain-field.gif`      | `RainField`         | Rain Field         |
+| `ripple.gif`          | `WaterRipple`       | Water Ripple       |
+| `confetti.gif`        | `Confetti`          | Confetti           |
+| `sparkle-trail.gif`   | `SparkleTrail`      | Sparkle Trail      |
+| `light-ray.gif`       | `LightRay`          | Light Ray          |
+| `meteor.gif`          | `Meteor`            | Meteor             |
+| `glow-button.gif`     | `GlowButton`        | Glow Button        |
+| `glass-card.gif`      | `GlassCard`         | Glass Card         |
+| `animated-border.gif` | `AnimatedBorder`    | Animated Border    |
+| `floating-orb.gif`    | `FloatingOrb`       | Floating Orb       |
+| `magic-circle.gif`    | `MagicCircle`       | Magic Circle       |
+| `breathing-orb.gif`   | `BreathingOrb`      | Breathing Orb      |
+| `energy-progress.gif` | `EnergyProgress`    | Energy Progress    |
+| `constellation.gif`   | `ConstellationView` | Constellation View |
+| `loader.gif`          | `PremiumLoader`     | Premium Loader     |
+| `orbit-loader.gif`    | `OrbitLoader`       | Orbit Loader       |
 
 ## Recording tips
 
